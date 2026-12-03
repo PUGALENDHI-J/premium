@@ -1,0 +1,8 @@
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .12em;margin:0 -.06em -.12em}.w>span{display:inline-block}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,0,35,.5)}70%,100%{box-shadow:0 0 0 9px rgba(180,0,35,0)}}
+@keyframes bump{30%{transform:scale(1.65)}60%{transform:scale(.85)}}
+@keyframes sway{0%,70%,100%{transform:none}78%{transform:rotate(-18deg) scale(1.15)}88%{transform:rotate(10deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes float{50%{translate:0 -8px}}
+@keyframes pop{40%{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
