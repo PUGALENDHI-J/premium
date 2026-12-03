@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/responsive.css">
 <link rel="stylesheet" href="css/premium.css">
 <link rel="stylesheet" href="css/sysloop.css">
-<link rel="stylesheet" href="css/cardloop.css?v=2"><script>try{if(sessionStorage.getItem("gl-pt")){document.documentElement.classList.add("pt-in");setTimeout(function(){document.documentElement.classList.remove("pt-in")},3500)}}catch(e){}</script><link rel="stylesheet" href="css/fixes.css"></head>
+<link rel="stylesheet" href="css/cardloop.css?v=2"><script>try{if(sessionStorage.getItem("gl-pt")){document.documentElement.classList.add("pt-in");setTimeout(function(){document.documentElement.classList.remove("pt-in")},3500)}}catch(e){}</script><link rel="stylesheet" href="css/premium-cards.css"><link rel="stylesheet" href="css/fixes.css"><link rel="stylesheet" href="css/viewdetails.css"><link rel="stylesheet" href="css/videos.css"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header" id="header">
@@ -46,7 +46,7 @@
       <p class="lead">Discover trusted diagnostic tests, personalised health checkups and convenient sample collection — designed around your wellbeing.</p>
     </div>
     <div class="hero__art" aria-hidden="true">
-      <div class="arch"><img data-photo="hero-doctor" src="assets/images/hero-doctor.svg" alt=""></div>
+      <div class="arch"><video data-autoplay data-eager muted loop playsinline preload="metadata" poster="assets/videos/hero-scientist.jpg"><source src="assets/videos/hero-scientist.mp4" type="video/mp4"></video></div>
       <span class="float float--a"><i data-lucide="heart-pulse"></i></span>
       <span class="float float--b"><i data-lucide="test-tube-diagonal"></i></span>
       <span class="float float--c"><i data-lucide="house"></i><span><b>Home collection</b><small>Choose your city to check</small></span></span>
@@ -70,6 +70,29 @@
 
 <section class="trust" aria-label="Credibility">
   <div class="wrap"><ul class="trust__list" id="trustList"></ul><p class="note">Placeholder figures. Replace with verified statistics and accreditation before launch.</p></div>
+</section>
+
+<section class="section vband" id="science" aria-labelledby="vbandTitle">
+  <div class="wrap">
+    <div class="head"><div><h2 class="split" id="vbandTitle">The Science Behind Your Results</h2><p>A closer look at how your sample is handled and what your tests help you understand.</p></div></div>
+    <div class="vband__grid">
+      <article class="vcard">
+        <video data-autoplay muted loop playsinline preload="none" poster="assets/videos/centrifuge.jpg" aria-hidden="true"><source data-src="assets/videos/centrifuge.mp4" type="video/mp4"></video>
+        <button type="button" class="vid-toggle" aria-label="Pause video" aria-pressed="false"><i data-lucide="pause" class="i-pause"></i><i data-lucide="play" class="i-play"></i></button>
+        <div class="vcard__body"><span class="vcard__tag">Inside our lab</span><h3>Every sample, handled with care</h3><p>From collection to centrifuge, each tube is processed with precision.</p><a class="vcard__go" href="about.html">Learn about us <i data-lucide="arrow-right"></i></a></div>
+      </article>
+      <article class="vcard">
+        <video data-autoplay muted loop playsinline preload="none" poster="assets/videos/heart.jpg" aria-hidden="true"><source data-src="assets/videos/heart.mp4" type="video/mp4"></video>
+        <button type="button" class="vid-toggle" aria-label="Pause video" aria-pressed="false"><i data-lucide="pause" class="i-pause"></i><i data-lucide="play" class="i-play"></i></button>
+        <div class="vcard__body"><span class="vcard__tag">Heart health</span><h3>Know your heart, early</h3><p>Preventive checkups that look at the markers your heart depends on.</p><a class="vcard__go" href="packages.html?tag=heart&amp;label=Heart%20health">View heart checkups <i data-lucide="arrow-right"></i></a></div>
+      </article>
+      <article class="vcard">
+        <video data-autoplay muted loop playsinline preload="none" poster="assets/videos/arteries.jpg" aria-hidden="true"><source data-src="assets/videos/arteries.mp4" type="video/mp4"></video>
+        <button type="button" class="vid-toggle" aria-label="Pause video" aria-pressed="false"><i data-lucide="pause" class="i-pause"></i><i data-lucide="play" class="i-play"></i></button>
+        <div class="vcard__body"><span class="vcard__tag">Cholesterol</span><h3>See what silent buildup can do</h3><p>Lipid tests help you spot risk long before symptoms appear.</p><a class="vcard__go" href="tests.html?tag=heart&amp;label=Cholesterol%20%26%20heart">Browse related tests <i data-lucide="arrow-right"></i></a></div>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section class="section" id="checkups">
@@ -154,7 +177,7 @@
     <div class="wordmark" aria-hidden="true">granada</div>
     <p class="legal"><a href="about.html">About</a> · <a href="categories.html">Categories</a> · <a href="careers.html">Careers</a> · <a href="blogs.html">Health Insights</a> · <a href="account.html">My Account</a> · <a href="assets/Granada-Labs-Price-List.pdf" download="Granada-Labs-Price-List.pdf" data-no-pt>Price List (PDF)</a> · <a href="admin.html">Admin Demo</a><br>© 2026 Granada Labs Healthcare Private Limited. Not medical advice.</p>
   </div>
-</footer>
+<p class="made-by">Made by <a href="https://trinityai.in" target="_blank" rel="noopener">trinityai.in</a></p></footer>
 
 <button class="top" id="toTop" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
 <div class="scrim" id="scrim"></div>
@@ -179,7 +202,9 @@
 <script src="js/interactions.js"></script>
 <script src="js/animations.js"></script>
 <script src="js/photos.js"></script><script src="js/main.js"></script>
+<script src="js/premium-cards.js"></script>
 <script src="js/premium.js"></script>
 <script src="js/sysloop.js"></script>
+<script src="js/videos.js"></script>
 </body>
 </html>

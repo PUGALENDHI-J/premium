@@ -8,7 +8,9 @@
   const money = n => '₹' + Number(n).toLocaleString('en-IN');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const off = p => p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
-  const priceHTML = p => `<strong class="num">${money(p.price)}</strong>${off(p) ? `<s class="num">${money(p.mrp)}</s>` : ''}`;
+  const priceHTML = p => `<strong class="num">${money(p.price)}</strong>${off(p) ? `<s class="num">${money(p.mrp)}</s><em class="m-off">${off(p)}% Off</em>` : ''}`;
+  const rep = p => (p.report || '').replace(/^Report:\s*/i, '') || 'Same day';
+  const mx = p => `<div class="mx"><div><small>${p.inc ? 'Includes' : 'Test code'}</small><b>${p.inc ? p.inc.length + ' Tests' : (p.code || 'Single test')}</b></div><div><small>Reports within</small><b>${esc(rep(p))}</b></div></div>`;
   const byId = id => PRODUCTS.find(p => p.id === id);
   const tints = ['#FDEDEF', '#FCF0D6', '#FBE6EA', '#FFF6E3'];
 
@@ -32,6 +34,15 @@
   const TAGNAME = { blood: 'Blood', heart: 'Heart', kidney: 'Kidney', liver: 'Liver', thyroid: 'Thyroid', hormonal: 'Hormonal', nutrition: 'Nutrition', bone: 'Bone', immunity: 'Immunity', respiratory: 'Respiratory', diabetes: 'Diabetes', vitamin: 'Vitamins', hair: 'Hair', joint: 'Joints', allergy: 'Allergy', fever: 'Fever', women: 'Women', men: 'Men', seniors: 'Seniors', kids: 'Kids' };
   const AUDIENCE = ['women', 'men', 'seniors', 'kids'];
   const imgPath = n => GLPhotos.source(n);
+  /* cartoon illustration for every product: its own img, else its first health area, else a type default */
+  const cartoon = p => {
+    if (p.img) return 'assets/images/' + p.img + '.svg';
+    const a = areas(p)[0];
+    if (a) return 'assets/images/' + TAGIMG[a] + '.svg';
+    const au = audience(p)[0];
+    if (au) return 'assets/images/' + TAGIMG[au] + '.svg';
+    return 'assets/images/' + (p.type === 'checkup' ? 'pkg-essential' : p.type === 'season' ? 'season' : 'sys-blood') + '.svg';
+  };
   const art = (p, photo) => photo ? photo.src : GLPhotos.forProduct(p);
   const areas = p => p.tags.filter(t => TAGIMG[t] && !AUDIENCE.includes(t));
   const audience = p => p.tags.filter(t => AUDIENCE.includes(t));
@@ -50,12 +61,12 @@
     return `<article class="pcard" data-quick="p:${p.id}" data-flip-id="${p.id}" style="--tint:${tints[i % 4]}">
   <div class="pcard__art">
     <span class="pcard__chip">${kindOf(p)}</span><span class="pcard__save"${off(p) ? '' : ' hidden'}>${off(p)}% off</span>
-    <img src="${art(p, photo)}" alt="" loading="lazy" decoding="async" draggable="false">
     <span class="pcard__peek">${svg('eye', 16)} Quick view</span>
   </div>
   <div class="pcard__body">
     <h3>${esc(p.name)}</h3>
     <ul class="pcard__meta">${metaItems(p).map(([ic, t]) => `<li><svg class="pi" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${esc(t)}</li>`).join('')}</ul>
+    ${mx(p)}
     ${ad.length ? `<div class="pcard__tags">${ad.map(t => `<span>${TAGNAME[t]}</span>`).join('')}</div>` : ''}
   </div>
   <div class="pcard__foot">
@@ -113,7 +124,7 @@
 
   const sub = (ic, k, v) => `<div class="pq__fact"><span class="pq__fic">${svg(ic, 20)}</span><small>${k}</small><b>${v}</b></div>`;
   const mini = (p, photo) => `<div class="pq__mini">
-    <button type="button" class="pq__minimain" data-pq-go="p:${p.id}"><span class="pq__miniart"><img src="${art(p, photo)}" alt="" loading="lazy" draggable="false"></span>
+    <button type="button" class="pq__minimain" data-pq-go="p:${p.id}">
     <span class="pq__mininame"><b>${esc(p.name)}</b><small>${esc(kindOf(p))}${p.inc ? ' · ' + p.inc.length + ' tests' : ''}</small></span></button>
     <span class="pq__miniprice num">${money(p.price)}</span>
     <button type="button" class="pq__miniadd" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart">Add</button></div>`;
@@ -125,9 +136,9 @@
     const lead = p.type === 'checkup'
       ? (p.inc ? 'A bundled checkup that brings ' + p.inc.length + ' tests into one booking — see everything included below.' : 'A bundled checkup that brings several related tests into one booking. We confirm the exact inclusions when you book.')
       : 'A single diagnostic test. Your doctor or the laboratory can tell you whether it suits your situation and how to prepare.';
-    return `<div class="pq__art" style="--tint:${tints[PRODUCTS.indexOf(p) % 4]}">
-    <span class="pcard__chip">${kindOf(p)}</span><span class="pcard__save"${off(p) ? '' : ' hidden'}>${off(p)}% off</span>
-    <img src="${a}" alt="" draggable="false"></div>
+    return `<div class="pq__art is-icon" style="--tint:${tints[PRODUCTS.indexOf(p) % 4]}">
+    <img src="${cartoon(p)}" alt="" draggable="false">
+    <span class="pcard__chip">${kindOf(p)}</span><span class="pcard__save"${off(p) ? '' : ' hidden'}>${off(p)}% off</span></div>
   <div class="pq__main">
     <div class="pq__scroll" data-lenis-prevent>
       <h2 id="pqTitle">${esc(p.name)}</h2>
@@ -147,7 +158,7 @@
     <div class="pq__bar">
       <div class="pcard__price">${priceHTML(p)}</div>
       <div class="pq__acts">
-        <a class="pq__full" href="test-detail.html?id=${encodeURIComponent(p.id)}">Full page ${svg('arrow', 15)}</a>
+        <a class="pq__full" href="${p.type==='checkup'?'package-detail.html':'test-detail.html'}?id=${encodeURIComponent(p.id)}">Full page ${svg('arrow', 15)}</a>
         <button type="button" class="wa-mini" data-wa-item="${p.id}" aria-label="Book on WhatsApp" title="Book on WhatsApp">${window.GL ? GL.icon : ''}</button>
         <button type="button" class="pcard__add pq__cta" data-add="${p.id}">${svg('cart', 17)} Add to cart</button>
       </div>

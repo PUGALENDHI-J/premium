@@ -27,7 +27,7 @@ function initAnimations(){
   $$('[data-count]').forEach(el=>ScrollTrigger.create({...st(el,'top 92%'),onEnter:()=>countUp(el)}));
   $$('.reveal-img').forEach(el=>gsap.fromTo(el,{clipPath:'inset(18% 12% 18% 12% round 32px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:1.1,ease:'power3.out',clearProps:'clipPath',scrollTrigger:st(el,'top 88%')}));
   gsap.fromTo('.parallax',{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:'#season',scrub:true}});
-  gsap.to('.arch img',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.arch img,.arch video',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   if(matchMedia('(pointer:fine)').matches)$$('.magnetic').forEach(b=>{
     b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.18,y:(e.clientY-r.top-r.height/2)*.3,duration:.3})});
     b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}))});
