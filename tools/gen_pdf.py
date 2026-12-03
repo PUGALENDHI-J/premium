@@ -12,7 +12,7 @@ pdfmetrics.registerFontFamily('DV',normal='DV',bold='DVB')
 SITE='.'
 P=json.load(open('./tools/products.json'))
 CR=colors.HexColor('#B40023'); CREAM=colors.HexColor('#FCF0D6'); ROSE=colors.HexColor('#FBE6EA'); INK=colors.HexColor('#2a1a1d'); GREY=colors.HexColor('#6b5a5d')
-CONTACT=dict(legal='Granada Labs Healthcare Private Limited',addr='#17, 2nd Floor, 7th Main Road, II Stage, Indiranagar, Bengaluru 560038',phone='+91 86605 63381',email='info@GranadaHealthLabs.com')
+CONTACT=dict(legal='Granada Labs Healthcare Private Limited',addr='#17, 2nd Floor, 7th Main Road, II Stage, Indiranagar, Bengaluru 560038',phone='+91 96867 06653',email='info@GranadaHealthLabs.com')
 W,H=A4; M=14*mm
 def st(name,**k):
     d=dict(fontName='DV',fontSize=8.6,leading=11.5,textColor=INK); d.update(k); return ParagraphStyle(name,**d)

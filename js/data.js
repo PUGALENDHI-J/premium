@@ -9,11 +9,11 @@ const TRUST = [['star',4.9,1,'/5','Customer Rating'],['badge-check',null,0,'NABL
 const CATS = [['women','Women'],['men','Men'],['seniors','Seniors'],['kids','Kids']];
 const CONDS = [['thyroid','Thyroid'],['hair','Hair Fall'],['joint','Joint Pain'],['allergy','Allergy'],['diabetes','Diabetes']];
 const SYSTEMS = ['Blood','Heart','Kidney','Liver','Thyroid','Hormonal','Nutrition','Bone','Immunity','Respiratory'];
-const CONTACT = {legal:'Granada Labs Healthcare Private Limited',address:'#17, 2nd floor, 7th Main Road, II Stage, Indiranagar, Bangalore 560038',phone:'+91 86605 63381',tel:'918660563381',email:'info@GranadaHealthLabs.com',hours:'Call or WhatsApp to confirm'};
+const CONTACT = {legal:'Granada Labs Healthcare Private Limited',address:'#17, 2nd floor, 7th Main Road, II Stage, Indiranagar, Bangalore 560038',phone:'+91 96867 06653',tel:'919686706653',email:'info@GranadaHealthLabs.com',hours:'Call or WhatsApp to confirm'};
 const CITIES = ['Hyderabad','Bengaluru','Mumbai','Delhi NCR','Pune'];
 const CENTRE_ZONES = ['Central','North','East','South','West'];
 const INFO = [
- ['About Our Diagnostic Laboratory','Granada Labs Healthcare Private Limited is based at #17, 2nd floor, 7th Main Road, II Stage, Indiranagar, Bangalore 560038. Call or WhatsApp +91 86605 63381 or email info@GranadaHealthLabs.com.'],
+ ['About Our Diagnostic Laboratory','Granada Labs Healthcare Private Limited is based at #17, 2nd floor, 7th Main Road, II Stage, Indiranagar, Bangalore 560038. Call or WhatsApp +91 96867 06653 or email info@GranadaHealthLabs.com.'],
  ['Find Diagnostic Centres Near You','Choose a city in the centre gallery. Call or WhatsApp us to find the nearest collection point.'],
  ['How to Book a Test','Search for a test or checkup, add it to your cart and tap “Checkout on WhatsApp”. We confirm the slot and final price with you there.'],
  ['Why Choose Our Laboratory?','Transparent net rates, fast turnaround on routine tests and simple booking on WhatsApp.'],

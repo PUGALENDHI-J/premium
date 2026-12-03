@@ -102,7 +102,7 @@
   const LINKS = [['Lab Tests', 'tests.html'], ['Health Checkups', 'packages.html'], ['Categories', 'categories.html'], ['Centres', 'centres.html'], ['About', 'about.html'], ['FAQs', 'faq.html']];
   const items = LINKS.map(([n, h], i) => `<li class="pm-item"><a class="pm-link" href="${h}"${h === here ? ' aria-current="page"' : ''}>${n}<small>0${i + 1}</small></a></li>`).join('');
   const bars = (cls = '') => `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><line class="bar bar-top" x1="3" y1="7" x2="17" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line class="bar bar-mid" x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line class="bar bar-bot" x1="3" y1="13" x2="17" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-  const waNum = window.GL ? GL.number() : '918660563381';
+  const waNum = window.GL ? GL.number() : '919686706653';
   const menu = d.createElement('div');
   menu.className = 'pm'; menu.id = 'pm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', 'Site menu'); menu.setAttribute('data-lenis-prevent', '');
   menu.innerHTML = `

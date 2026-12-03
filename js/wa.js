@@ -3,7 +3,7 @@
    and keeps a local lead log (demo only — see README for the production path). */
 (() => {
   const CART_KEY = 'mg-cart', LEAD_KEY = 'gl-leads', UTM_KEY = 'gl-utm';
-  const number = () => (typeof CONTACT !== 'undefined' && CONTACT.tel) || '918660563381';
+  const number = () => (typeof CONTACT !== 'undefined' && CONTACT.tel) || '919686706653';
   const money = n => '₹' + Number(n).toLocaleString('en-IN');
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
