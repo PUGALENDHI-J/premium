@@ -12,7 +12,7 @@
 .sysloop__cards.is-dragging{cursor:grabbing}
 .sysloop__cards ul{position:absolute;top:20px;left:50%;height:var(--ch);width:calc(var(--ch)*.8);transform:translateX(-50%)}
 .sysloop__cards li{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:10px;padding:clamp(14px,2.4vh,24px) 14px clamp(14px,2.2vh,22px);background:var(--tint);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);will-change:transform,opacity;backface-visibility:hidden}
-.sysloop__cards li img{width:92%;max-height:100%;aspect-ratio:1;object-fit:contain;pointer-events:none}
+.sysloop__cards li img{width:92%;max-height:100%;aspect-ratio:1;object-fit:contain;border-radius:50%;pointer-events:none}
 .sysloop__cards li b{font:600 clamp(1rem,1.6vw,1.3rem)/1 var(--section);letter-spacing:-.01em}
 .is-sysloop .sys-panel{margin-top:0;width:min(100%,1060px);margin-inline:auto;padding:clamp(14px,2.2vh,24px) clamp(18px,3vw,30px)}
 .is-sysloop .sys-panel .row{padding-block:clamp(8px,1.4vh,14px)}

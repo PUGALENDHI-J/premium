@@ -1,6 +1,6 @@
 import re, json, glob, os, html
 SITE='.'; URL='https://www.granadahealthlabs.com'
-P=json.load(open('./tools/products.json'))
+P=json.load(open('./tools/products.json',encoding='utf8'))
 ntests=(sum(p['type']!='checkup' for p in P)//10)*10; npk=sum(p['type']=='checkup' for p in P)
 PAGES={
  'index.html':('Granada Labs | Blood Tests, Health Checkups & Home Sample Collection in Bengaluru',f'Book {ntests}+ diagnostic tests and {npk} health packages at transparent net rates. Home sample collection, fast reports and easy WhatsApp booking from Granada Labs, Indiranagar, Bengaluru.',True),
@@ -59,7 +59,9 @@ def noscript(kind):
     rows=''.join(f"<tr><td>{esc(p['code'])}</td><td>{esc(p['name'])}</td><td>{esc((p.get('report') or '').replace('Report: ',''))}</td><td>₹{p['mrp']}</td><td>₹{p['price']}</td></tr>" for p in P if p['type']!='checkup')
     return f'<noscript><div class="wrap"><h2>All tests and net rates</h2><div style="overflow-x:auto"><table class="page-table"><thead><tr><th>Code</th><th>Test</th><th>Report</th><th>MRP</th><th>Net rate</th></tr></thead><tbody>{rows}</tbody></table></div></div></noscript>'
 for f in glob.glob(SITE+'/*.html'):
-    n=os.path.basename(f); s=open(f,encoding='utf8').read()
+    n=os.path.basename(f)
+    if n not in PAGES: continue
+    s=open(f,encoding='utf8').read()
     # strip any earlier injection
     s=re.sub(r'<!--seo-->.*?<!--/seo-->','',s,flags=re.S)
     t,d,idx=PAGES.get(n,(None,None,True))
@@ -98,6 +100,8 @@ for f in glob.glob(SITE+'/*.html'):
 # sitemap + robots
 pages=[n for n,(t,d,i) in PAGES.items() if i and n not in('test-detail.html','package-detail.html')]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{URL}/{"" if n=="index.html" else n}</loc><changefreq>{"weekly" if n in("index.html","tests.html","packages.html") else "monthly"}</changefreq><priority>{1.0 if n=="index.html" else 0.8 if n in("tests.html","packages.html") else 0.5}</priority></url>\n' for n in pages)
+if os.path.isfile(SITE+'/genetic-testing.html'):
+    sm+=f'<url><loc>{URL}/genetic-testing.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>\n'
 sm+=''.join(f'<url><loc>{URL}/package-detail.html?id={p["id"]}</loc><priority>0.6</priority></url>\n' for p in P if p['type']=='checkup')
 sm+='</urlset>\n'
 open(SITE+'/sitemap.xml','w').write(sm)

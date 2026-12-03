@@ -1,4 +1,4 @@
-import json, collections
+import json, collections, os
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
 from reportlab.lib.units import mm
@@ -6,11 +6,17 @@ from reportlab.platypus import BaseDocTemplate, PageTemplate, Frame, Paragraph, 
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-pdfmetrics.registerFont(TTFont('DV','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
-pdfmetrics.registerFont(TTFont('DVB','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'))
+dejavu='/usr/share/fonts/truetype/dejavu'
+if os.path.exists(os.path.join(dejavu,'DejaVuSans.ttf')):
+    regular=os.path.join(dejavu,'DejaVuSans.ttf'); bold=os.path.join(dejavu,'DejaVuSans-Bold.ttf')
+else:
+    winfonts=os.path.join(os.environ.get('WINDIR',r'C:\Windows'),'Fonts')
+    regular=os.path.join(winfonts,'arial.ttf'); bold=os.path.join(winfonts,'arialbd.ttf')
+pdfmetrics.registerFont(TTFont('DV',regular))
+pdfmetrics.registerFont(TTFont('DVB',bold))
 pdfmetrics.registerFontFamily('DV',normal='DV',bold='DVB')
 SITE='.'
-P=json.load(open('./tools/products.json'))
+P=json.load(open('./tools/products.json',encoding='utf8'))
 CR=colors.HexColor('#B40023'); CREAM=colors.HexColor('#FCF0D6'); ROSE=colors.HexColor('#FBE6EA'); INK=colors.HexColor('#2a1a1d'); GREY=colors.HexColor('#6b5a5d')
 CONTACT=dict(legal='Granada Labs Healthcare Private Limited',addr='#17, 2nd Floor, 7th Main Road, II Stage, Indiranagar, Bengaluru 560038',phone='+91 96867 06653',email='info@GranadaHealthLabs.com')
 W,H=A4; M=14*mm
@@ -52,7 +58,7 @@ def table(items):
     rows=[head()]
     for p in items:
         rep=(p.get('report') or '—').replace('Report: ','')
-        rows.append([Paragraph(p['code'],st('cd',fontSize=7.4,textColor=GREY)),Paragraph(p['name'],cell),Paragraph(rep,st('rp',fontSize=7.6,leading=10)),Paragraph(money(p['mrp']) if p['mrp']>p['price'] else '—',num),Paragraph(money(p['price']),numb)])
+        rows.append([Paragraph(p['code'],st('cd',fontSize=7.4,textColor=GREY)),Paragraph(p['name'],cell),Paragraph(rep,st('rp',fontSize=7.6,leading=10)),Paragraph(money(p['mrp']),num),Paragraph(money(p['price']),numb)])
     t=Table(rows,colWidths=[19*mm,None,30*mm,19*mm,21*mm],repeatRows=1)
     t._argW[1]=W-2*M-(19+30+19+21)*mm
     sty=[('LINEBELOW',(0,0),(-1,0),1,CR),('LINEBELOW',(0,1),(-1,-1),.25,colors.HexColor('#e6d3d6')),('VALIGN',(0,0),(-1,-1),'MIDDLE'),('TOPPADDING',(0,0),(-1,-1),3.2),('BOTTOMPADDING',(0,0),(-1,-1),3.2),('LEFTPADDING',(0,0),(-1,-1),4),('RIGHTPADDING',(0,0),(-1,-1),4)]
@@ -62,7 +68,9 @@ pk=[p for p in P if p['type']=='checkup']; feat=[p for p in pk if p.get('inc')]
 S+=[band('Health Packages — what’s included'),Spacer(1,3*mm)]
 for p in feat:
     inc=' &nbsp;•&nbsp; '.join(p['inc'])
-    top=Table([[Paragraph(f"<b>{p['name']}</b> <font color='#6b5a5d' size='7'>({p['code']})</font>",st('pn',fontName='DVB',fontSize=10.5,leading=13,textColor=CR)),Paragraph(f"<font size='8' color='#6b5a5d'><strike>{money(p['mrp'])}</strike></font> &nbsp;<b>{money(p['price'])}</b>",st('pp',fontName='DVB',fontSize=12,leading=14,alignment=2))],[Paragraph(f"{len(p['inc'])} tests included: {inc}",st('pi',fontSize=8,leading=11.5)),'']],colWidths=[None,40*mm])
+    price=f"<b>{money(p['price'])}</b>"
+    if p['mrp']>p['price']: price=f"<font size='8' color='#6b5a5d'><strike>{money(p['mrp'])}</strike></font> &nbsp;{price}"
+    top=Table([[Paragraph(f"<b>{p['name']}</b> <font color='#6b5a5d' size='7'>({p['code']})</font>",st('pn',fontName='DVB',fontSize=10.5,leading=13,textColor=CR)),Paragraph(price,st('pp',fontName='DVB',fontSize=12,leading=14,alignment=2))],[Paragraph(f"{len(p['inc'])} tests included: {inc}",st('pi',fontSize=8,leading=11.5)),'']],colWidths=[None,40*mm])
     top._argW[0]=W-2*M-40*mm
     top.setStyle(TableStyle([('SPAN',(0,1),(1,1)),('BACKGROUND',(0,0),(-1,-1),ROSE),('BOX',(0,0),(-1,-1),.6,colors.HexColor('#F8CED5')),('LEFTPADDING',(0,0),(-1,-1),8),('RIGHTPADDING',(0,0),(-1,-1),8),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),5),('VALIGN',(0,0),(-1,-1),'MIDDLE')]))
     S+=[KeepTogether([top]),Spacer(1,2.6*mm)]

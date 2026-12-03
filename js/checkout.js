@@ -68,7 +68,7 @@
         </div>
         <aside class="co__aside"><section class="co__card" aria-labelledby="coSum">
           <h2 id="coSum">Order summary</h2>
-          <div class="co__sum"><div><span>List price</span><span>${money(T.mrp)}</span></div><div class="save"><span>You save</span><span>${money(T.mrp - T.price)}</span></div><div class="grand"><span>Total</span><span>${money(T.price)}</span></div></div>
+          <div class="co__sum">${T.mrp > T.price ? `<div><span>List price</span><span>${money(T.mrp)}</span></div><div class="save"><span>You save</span><span>${money(T.mrp - T.price)}</span></div>` : ''}<div class="grand"><span>Total</span><span>${money(T.price)}</span></div></div>
           <button class="wa-btn" type="submit" form="coForm">${GL.icon} Book on WhatsApp</button>
           <ul class="co__trust">
             <li><i data-lucide="message-circle"></i><span>Your request opens in WhatsApp — tap <b>Send</b> and our team replies to confirm.</span></li>

@@ -28,9 +28,33 @@ window.GLPhotos = (() => {
     }
     return result;
   };
+  const supplied = {
+    'cat-women': 'women.jpeg',
+    'cat-men': 'men.jpeg',
+    'cat-seniors': 'senior.jpeg',
+    'cat-kids': 'kid.jpeg',
+    'cond-thyroid': 'thyroid.jpeg',
+    'cond-hair': 'hair fall.jpeg',
+    'cond-joint': 'joint pain.jpeg',
+    'cond-allergy': 'allergy.jpeg',
+    'cond-diabetes': 'diabetes.jpeg',
+    'sys-blood': 'blood.jpeg',
+    'sys-heart': 'heart.jpeg',
+    'sys-kidney': 'kidney.jpeg',
+    'sys-liver': 'liver.jpeg',
+    'sys-thyroid': 'thyroid profile I(t3,t4,tsh).jpeg',
+    'sys-hormonal': 'hormonal.jpeg',
+    'sys-nutrition': 'nutrition.jpeg',
+    'sys-bone': 'bone.jpeg',
+    'sys-immunity': 'immunity.jpeg',
+    'sys-respiratory': 'respiratory.jpeg'
+  };
+  const suppliedPhoto = key => supplied[key]
+    ? `assets/granada%20remining%20images%20%20m/${encodeURIComponent(supplied[key])}`
+    : null;
   const section = key => sections[key] || null;
   return {
-    source(key) { const photo = section(key); return photo ? photo.src : `assets/images/${key}.svg`; },
+    source(key) { const photo = section(key); return suppliedPhoto(key) || (photo ? photo.src : `assets/images/${key}.svg`); },
     alt(key) { const photo = section(key); return photo ? photo.alt : ''; },
     forProduct(item) { return best(item).src; },
     altForProduct(item) { return best(item).alt; },

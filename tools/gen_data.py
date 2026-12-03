@@ -70,7 +70,7 @@ for line in open(SRC,encoding='utf8'):
     ispk=dept=='Package'
     typ='checkup' if ispk else ('season' if re.search(SEASON,name.lower()) else 'test')
     pid=SPECIAL.get(code) or code.lower()
-    p=dict(id=pid,type=typ,name=nm,params=None,report=('Report: '+tat(t)) if tat(t) else None,mrp=mrp,price=net,tags=tg,code=code,dept=dept)
+    p=dict(id=pid,type=typ,name=nm,params=None,report=('Report: '+tat(t)) if tat(t) else None,mrp=mrp,price=mrp,tags=tg,code=code,dept=dept)
     if ispk: p['img']=pkg_img(name,name); p['tags']=[x for x in tg if x not in('kids',)] 
     prods.append(p)
 IMG_PK=[
@@ -93,14 +93,18 @@ for pid in ('sgo850','pk032','pk038','pk031'):
     for p in pk:
         if p['id']==pid: p['feat']=1
 allp=IMG_PK+pk+rest
+for p in allp: p['price']=p['mrp']
 js='const PRODUCTS = '+json.dumps(allp,ensure_ascii=False,separators=(',',':'))+';\n'
 d=open(SITE+'/js/data.js',encoding='utf8').read()
 if 'const P = (id' in d:
     a=d.index('/* All sample content'); b=d.index('const PROMOS')
-    d=d[:a]+'/* Catalogue: Granada Labs price list (Karnataka net rates 2024-25). Net rate = price, MRP = struck-through. Regenerate with build/gen_data.py */\n'+js+d[b:]
+    d=d[:a]+'/* Catalogue price uses MRP as the actual payable price. Regenerate with tools/gen_data.py. */\n'+js+d[b:]
 else:
     a=d.index('const PRODUCTS'); b=d.index('const PROMOS'); d=d[:a]+js+d[b:]
+d=d.replace('/* Catalogue: Granada Labs price list (Karnataka net rates 2024-25). Net rate = price, MRP = struck-through. Regenerate with build/gen_data.py */',
+            '/* Catalogue price uses MRP as the actual payable price. Regenerate with tools/gen_data.py. */')
 open(SITE+'/js/data.js','w',encoding='utf8').write(d)
-json.dump(allp,open('./tools/products.json','w'),ensure_ascii=False)
+with open('./tools/products.json','w',encoding='utf8') as f:
+    json.dump(allp,f,ensure_ascii=False)
 print(len(allp),'items;',len(IMG_PK+pk),'packages;',sum(p['type']=='season' for p in allp),'seasonal')
 for p in allp[:3]+rest[:6]: print(p['name'],p['tags'])

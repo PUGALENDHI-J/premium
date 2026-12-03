@@ -5,9 +5,18 @@ function arrows(name){const h=$(`[data-arrows="${name}"]`);h.innerHTML=`<button 
 function initCarousels(){
   const rails=[['promo','#promoSwiper',{every:4,visible:w=>w<640?1:w<1000?2:3}],
     ['checkup','#checkupSwiper',{every:3.4,visible:w=>w<640?1:w<1000?2:3}],
-    ['cond','#condSwiper',{every:3.8,visible:w=>w<640?1:w<1300?2:3}],
+    ['cond','#condSwiper',{every:3.8,visible:w=>w<1300?2:3}],
     ['test','#testSwiper',{every:2.6,visible:w=>w<640?1:w<1000?2:w<1300?3:4}]];
-  rails.forEach(([name,sel,opt])=>{arrows(name);CardLoop.rail($(sel),name,opt)});
+  rails.forEach(([name,sel,opt])=>{
+    arrows(name);
+    const host=$(sel), slot=host.closest('section').querySelector(`[data-arrows="${name}"]`);
+    CardLoop.rail(host,name,opt);
+    let controls=host.nextElementSibling;
+    if(!controls||!controls.classList.contains('controls')){
+      controls=document.createElement('div');controls.className='controls';host.after(controls);
+    }
+    controls.classList.add('rail-controls');controls.append(slot);
+  });
   const sys=$('#sysList'),[a,b]=arrows('sys');
   a.onclick=()=>sys.scrollBy({left:-360,behavior:'smooth'});b.onclick=()=>sys.scrollBy({left:360,behavior:'smooth'});
   drag(sys);marquee();
