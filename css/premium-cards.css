@@ -100,7 +100,7 @@
 .pq__facts--3 .pq__fact{padding:16px}.pq__facts--3 .pq__fic{position:static;transform:none;margin-bottom:6px}
 .pq__areas{display:flex;flex-wrap:wrap;gap:10px}
 .pq__area{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;background:#fff;border:1px solid var(--line)}
-.pq__area img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--peach)}
+.pq__area-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--peach);color:var(--deep)}
 .pq__area b{font:600 .82rem var(--nav)}
 .pq__chips{display:flex;gap:8px;flex-wrap:wrap}
 .pq__list{display:grid;gap:10px}

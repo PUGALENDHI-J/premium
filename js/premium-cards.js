@@ -31,21 +31,8 @@
   const TAGIMG = { blood: 'sys-blood', heart: 'sys-heart', kidney: 'sys-kidney', liver: 'sys-liver', thyroid: 'sys-thyroid', hormonal: 'sys-hormonal', nutrition: 'sys-nutrition', bone: 'sys-bone', immunity: 'sys-immunity', respiratory: 'sys-respiratory', diabetes: 'cond-diabetes', vitamin: 'sys-nutrition', hair: 'cond-hair', joint: 'cond-joint', allergy: 'cond-allergy', fever: 'season', women: 'cat-women', men: 'cat-men', seniors: 'cat-seniors', kids: 'cat-kids' };
   const TAGNAME = { blood: 'Blood', heart: 'Heart', kidney: 'Kidney', liver: 'Liver', thyroid: 'Thyroid', hormonal: 'Hormonal', nutrition: 'Nutrition', bone: 'Bone', immunity: 'Immunity', respiratory: 'Respiratory', diabetes: 'Diabetes', vitamin: 'Vitamins', hair: 'Hair', joint: 'Joints', allergy: 'Allergy', fever: 'Fever', women: 'Women', men: 'Men', seniors: 'Seniors', kids: 'Kids' };
   const AUDIENCE = ['women', 'men', 'seniors', 'kids'];
-  const PHOTO = {
-    'pkg-advanced':'lab-vials','pkg-essential':'consultation','pkg-male':'doctor-male','pkg-female':'women-health',
-    'cat-kids':'child-checkup','cat-men':'doctor-male','cat-seniors':'family-senior','cat-women':'women-health',
-    'doctor':'consultation','team':'medical-team','centre-2':'lab-scientist',
-    'cond-allergy':'doctor-portrait','cond-diabetes':'glucose-test','cond-hair':'consultation','cond-joint':'mri-scan','cond-thyroid':'consultation',
-    'sys-blood':'blood-tubes','sys-bone':'mri-scan','sys-heart':'blood-pressure','sys-hormonal':'women-health',
-    'sys-immunity':'doctor-portrait','sys-kidney':'lab-vials','sys-liver':'blood-sample','sys-nutrition':'family-senior',
-    'sys-respiratory':'consultation','sys-thyroid':'lab-vials'
-  };
-  const imgPath = n => PHOTO[n] ? `assets/images/photos/${PHOTO[n]}.jpg` : `assets/images/${n}.svg`;
-  window.GLPhotos = window.GLPhotos || {
-    source: n => PHOTO[n] ? `assets/images/photos/${PHOTO[n]}.jpg` : `assets/images/${n}.svg`
-  };
-  const art = p => p.img || TAGIMG[p.tags.find(t => TAGIMG[t] && !AUDIENCE.includes(t))] || 'sys-blood';
-  const isIcon = n => !PHOTO[n];
+  const imgPath = n => GLPhotos.source(n);
+  const art = (p, photo) => photo ? photo.src : GLPhotos.forProduct(p);
   const areas = p => p.tags.filter(t => TAGIMG[t] && !AUDIENCE.includes(t));
   const audience = p => p.tags.filter(t => AUDIENCE.includes(t));
   const kindOf = p => p.type === 'checkup' ? 'Health package' : p.type === 'season' ? 'Seasonal test' : 'Diagnostic test';
@@ -58,12 +45,12 @@
   ].filter(Boolean);
 
   /* ---------- cards ---------- */
-  function card(p, i = 0) {
-    const a = art(p), icon = isIcon(a), ad = areas(p).slice(0, 3);
+  function card(p, i = 0, photo) {
+    const ad = areas(p).slice(0, 3);
     return `<article class="pcard" data-quick="p:${p.id}" data-flip-id="${p.id}" style="--tint:${tints[i % 4]}">
-  <div class="pcard__art${icon ? ' is-icon' : ''}">
+  <div class="pcard__art">
     <span class="pcard__chip">${kindOf(p)}</span><span class="pcard__save"${off(p) ? '' : ' hidden'}>${off(p)}% off</span>
-    <img src="${imgPath(a)}" alt="" loading="lazy" decoding="async" draggable="false">
+    <img src="${art(p, photo)}" alt="" loading="lazy" decoding="async" draggable="false">
     <span class="pcard__peek">${svg('eye', 16)} Quick view</span>
   </div>
   <div class="pcard__body">
@@ -125,8 +112,8 @@
   }
 
   const sub = (ic, k, v) => `<div class="pq__fact"><span class="pq__fic">${svg(ic, 20)}</span><small>${k}</small><b>${v}</b></div>`;
-  const mini = p => `<div class="pq__mini">
-    <button type="button" class="pq__minimain" data-pq-go="p:${p.id}"><span class="pq__miniart${isIcon(art(p)) ? ' is-icon' : ''}"><img src="${imgPath(art(p))}" alt="" loading="lazy" draggable="false"></span>
+  const mini = (p, photo) => `<div class="pq__mini">
+    <button type="button" class="pq__minimain" data-pq-go="p:${p.id}"><span class="pq__miniart"><img src="${art(p, photo)}" alt="" loading="lazy" draggable="false"></span>
     <span class="pq__mininame"><b>${esc(p.name)}</b><small>${esc(kindOf(p))}${p.inc ? ' · ' + p.inc.length + ' tests' : ''}</small></span></button>
     <span class="pq__miniprice num">${money(p.price)}</span>
     <button type="button" class="pq__miniadd" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart">Add</button></div>`;
@@ -134,12 +121,13 @@
   function productView(p) {
     const a = art(p), ad = areas(p), au = audience(p);
     const rel = PRODUCTS.filter(x => x.id !== p.id && (p.inc ? x.type === 'checkup' : x.type !== 'checkup')).map(x => [x, x.tags.filter(t => p.tags.includes(t)).length]).filter(([, n]) => n).sort((m, n) => n[1] - m[1]).slice(0, 3).map(([x]) => x);
+    const relPhotos = GLPhotos.assignProducts(rel);
     const lead = p.type === 'checkup'
       ? (p.inc ? 'A bundled checkup that brings ' + p.inc.length + ' tests into one booking — see everything included below.' : 'A bundled checkup that brings several related tests into one booking. We confirm the exact inclusions when you book.')
       : 'A single diagnostic test. Your doctor or the laboratory can tell you whether it suits your situation and how to prepare.';
-    return `<div class="pq__art${isIcon(a) ? ' is-icon' : ''}" style="--tint:${tints[PRODUCTS.indexOf(p) % 4]}">
+    return `<div class="pq__art" style="--tint:${tints[PRODUCTS.indexOf(p) % 4]}">
     <span class="pcard__chip">${kindOf(p)}</span><span class="pcard__save"${off(p) ? '' : ' hidden'}>${off(p)}% off</span>
-    <img src="${imgPath(a)}" alt="" draggable="false"></div>
+    <img src="${a}" alt="" draggable="false"></div>
   <div class="pq__main">
     <div class="pq__scroll" data-lenis-prevent>
       <h2 id="pqTitle">${esc(p.name)}</h2>
@@ -151,9 +139,9 @@
         ${sub('shield', 'Preparation', 'As advised by your clinician or lab')}
       </div>
       ${p.inc ? `<h4>What’s included</h4><ul class="pq__inc">${p.inc.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
-      ${ad.length ? `<h4>Health areas</h4><div class="pq__areas">${ad.map(t => `<span class="pq__area"><img src="${imgPath(TAGIMG[t])}" alt="" draggable="false"><b>${TAGNAME[t]}</b></span>`).join('')}</div>` : ''}
+      ${ad.length ? `<h4>Health areas</h4><div class="pq__areas">${ad.map(t => `<span class="pq__area"><span class="pq__area-icon">${svg('tag', 16)}</span><b>${TAGNAME[t]}</b></span>`).join('')}</div>` : ''}
       ${au.length ? `<h4>Often explored by</h4><div class="pq__chips">${au.map(t => `<span>${TAGNAME[t]}</span>`).join('')}</div>` : ''}
-      ${rel.length ? `<h4>Related options</h4><div class="pq__list">${rel.map(mini).join('')}</div>` : ''}
+      ${rel.length ? `<h4>Related options</h4><div class="pq__list">${rel.map(x => mini(x, relPhotos[x.id])).join('')}</div>` : ''}
       <p class="pq__note">Net rates in ₹. Final price, sample requirements and preparation are confirmed at booking. Not medical advice.</p>
     </div>
     <div class="pq__bar">
@@ -169,8 +157,10 @@
 
   function categoryView(c) {
     const list = inCat(c), tests = list.filter(p => p.type !== 'checkup'), pk = list.filter(p => p.type === 'checkup');
+    const featured = [...pk.slice(0, 8), ...tests.slice(0, 12)];
+    const featuredPhotos = GLPhotos.assignProducts(featured);
     const from = list.length ? Math.min(...list.map(p => p.price)) : 0;
-    return `<div class="pq__art is-icon is-cat" style="--tint:${tints[PCATS.indexOf(c) % 4]}"><span class="pq__ring"><img src="${imgPath(CATIMG[c.key])}" alt="" draggable="false"></span></div>
+    return `<div class="pq__art is-cat" style="--tint:${tints[PCATS.indexOf(c) % 4]}"><span class="pq__ring"><img src="${imgPath(CATIMG[c.key])}" alt="" draggable="false"></span></div>
   <div class="pq__main">
     <div class="pq__scroll" data-lenis-prevent>
       <h2 id="pqTitle">${esc(c.name)}</h2>
@@ -180,8 +170,8 @@
         ${sub('list', 'Packages', pk.length)}
         ${sub('tag', 'Starting from', from ? money(from) : '—')}
       </div>
-      ${pk.length ? `<h4>Health packages</h4><div class="pq__list">${pk.slice(0, 8).map(mini).join('')}</div>` : ''}
-      ${tests.length ? `<h4>Diagnostic tests</h4><div class="pq__list">${tests.slice(0, 12).map(mini).join('')}</div>${tests.length > 12 ? `<p class="pq__note">Showing 12 of ${tests.length} tests.</p>` : ''}` : ''}
+      ${pk.length ? `<h4>Health packages</h4><div class="pq__list">${pk.slice(0, 8).map(p => mini(p, featuredPhotos[p.id])).join('')}</div>` : ''}
+      ${tests.length ? `<h4>Diagnostic tests</h4><div class="pq__list">${tests.slice(0, 12).map(p => mini(p, featuredPhotos[p.id])).join('')}</div>${tests.length > 12 ? `<p class="pq__note">Showing 12 of ${tests.length} tests.</p>` : ''}` : ''}
       <p class="pq__note">Test selection should be guided by a qualified clinician. Net rates in ₹.</p>
     </div>
     <div class="pq__bar">

@@ -1,30 +1,15 @@
-const PHOTO_ASSETS={
-  'hero-doctor':'doctor-portrait','doctor':'consultation','team':'medical-team','season':'wellness-yoga',
-  'promo-athlete':'fitness','promo-diabetes':'glucose-test','promo-hair':'consultation','promo-vitamin':'lab-scientist',
-  'pkg-advanced':'lab-vials','pkg-essential':'consultation','pkg-male':'doctor-male','pkg-female':'women-health',
-  'cat-kids':'child-checkup','cat-men':'doctor-male','cat-seniors':'family-senior','cat-women':'women-health',
-  'cond-allergy':'doctor-portrait','cond-diabetes':'glucose-test','cond-hair':'consultation','cond-joint':'mri-scan','cond-thyroid':'consultation',
-  'sys-blood':'blood-tubes','sys-bone':'mri-scan','sys-heart':'blood-pressure','sys-hormonal':'women-health',
-  'sys-immunity':'doctor-portrait','sys-kidney':'lab-vials','sys-liver':'blood-sample','sys-nutrition':'family-senior',
-  'sys-respiratory':'consultation','sys-thyroid':'lab-vials',
-  'centre-1':'consultation','centre-2':'lab-scientist','centre-3':'lab-centrifuge','centre-4':'lab-vials','centre-5':'blood-sample'
-};
-const TAG_PHOTOS={diabetes:'glucose-test',heart:'blood-pressure',blood:'blood-tubes',thyroid:'lab-vials',vitamin:'lab-scientist',hormonal:'women-health',kidney:'lab-vials',liver:'blood-sample',bone:'mri-scan',joint:'mri-scan',nutrition:'family-senior',respiratory:'consultation',immunity:'doctor-portrait',allergy:'doctor-portrait',hair:'consultation',women:'women-health',men:'doctor-male',kids:'child-checkup',seniors:'family-senior'};
-window.GLPhotos={
-  source(name){return PHOTO_ASSETS[name]?`assets/images/photos/${PHOTO_ASSETS[name]}.jpg`:`assets/images/${name}.svg`},
-  forProduct(product){
-    const priority=['diabetes','heart','blood','thyroid','vitamin','hormonal','kidney','liver','bone','joint','nutrition','respiratory','immunity','allergy','hair','women','men','kids','seniors'];
-    const tag=priority.find(key=>product.tags&&product.tags.includes(key));
-    return `assets/images/photos/${TAG_PHOTOS[tag]||'lab-vials'}.jpg`;
-  }
-};
 const img=(n,alt)=>`<img src="${GLPhotos.source(n)}" alt="${alt}" loading="lazy" decoding="async" draggable="false">`;
+const productImg=(p,photo)=>`<img src="${photo?photo.src:GLPhotos.forProduct(p)}" alt="" loading="lazy" decoding="async" draggable="false">`;
+const heroPhoto=document.querySelector('[data-photo="hero-doctor"]');
+if(heroPhoto){heroPhoto.src=GLPhotos.source('hero-doctor');heroPhoto.alt=GLPhotos.alt('hero-doctor')}
 const slide=h=>`<div class="swiper-slide">${h}</div>`;
 function render(){
+  const featuredCheckups=PRODUCTS.filter(p=>p.type==='checkup'&&p.feat),checkupPhotos=GLPhotos.assignProducts(featuredCheckups);
+  const featuredTests=['hba1c','tft','b12','vitd','cbc','lipid'].map(byId),testPhotos=GLPhotos.assignProducts(featuredTests);
   $('#promoList').innerHTML=PROMOS.map(([tag,k,h,cta,i],n)=>slide(`<article class="promo promo--${n}">${img(i,'')}<div class="promo__text"><span>${k}</span><h3>${h}</h3></div><button class="promo__cta" data-tag="${tag}" data-label="${k}">${cta}<i data-lucide="arrow-right"></i></button></article>`)).join('');
   $('#trustList').innerHTML=TRUST.map(([ic,v,dec,suf,l])=>`<li><span class="t-icon"><i data-lucide="${ic}"></i></span><div><strong class="num">${v!==null?`<span data-count="${v}" data-dec="${dec}">${v}</span>`:''}${suf}</strong><small>${l}</small></div></li>`).join('');
-  $('#checkupList').innerHTML=PRODUCTS.filter(p=>p.type==='checkup'&&p.feat).map((p,i)=>slide(`<article class="card card--${i}"><div class="card__art">${img(p.img,'')}</div><h3>${p.name}</h3><ul class="meta">${p.inc?`<li><i data-lucide="list-checks"></i><span><b class="num">${p.inc.length}</b> tests included</span></li>`:''}${p.report?`<li><i data-lucide="clock-3"></i><span>${p.report}</span></li>`:''}</ul><div class="card__foot">${priceBlock(p)}${addBtn(p)}</div></article>`)).join('');
-  $('#testList').innerHTML=['hba1c','tft','b12','vitd','cbc','lipid'].map(byId).map((p,i)=>slide(`<article class="test"><div class="test__art"><img src="${GLPhotos.forProduct(p)}" alt="" loading="lazy" decoding="async" draggable="false"><span class="test__ic"><i data-lucide="${['droplet','activity','pill','sun','microscope','heart-pulse'][i]}"></i></span></div><h3>${p.name}</h3><p>${p.report||''}</p><div class="card__foot">${priceBlock(p)}${addBtn(p)}</div></article>`)).join('');
+  $('#checkupList').innerHTML=featuredCheckups.map((p,i)=>slide(`<article class="card card--${i}"><div class="card__art">${productImg(p,checkupPhotos[p.id])}</div><h3>${p.name}</h3><ul class="meta">${p.inc?`<li><i data-lucide="list-checks"></i><span><b class="num">${p.inc.length}</b> tests included</span></li>`:''}${p.report?`<li><i data-lucide="clock-3"></i><span>${p.report}</span></li>`:''}</ul><div class="card__foot">${priceBlock(p)}${addBtn(p)}</div></article>`)).join('');
+  $('#testList').innerHTML=featuredTests.map((p,i)=>slide(`<article class="test"><div class="test__art"><img src="${testPhotos[p.id].src}" alt="" loading="lazy" decoding="async" draggable="false"><span class="test__ic"><i data-lucide="${['droplet','activity','pill','sun','microscope','heart-pulse'][i]}"></i></span></div><h3>${p.name}</h3><p>${p.report||''}</p><div class="card__foot">${priceBlock(p)}${addBtn(p)}</div></article>`)).join('');
   $('#catList').innerHTML=CATS.map(([k,n])=>`<button class="cat" data-tag="${k}" data-label="${n}"><span class="ring"><span>${img('cat-'+k,'')}</span></span><b>${n}</b></button>`).join('');
   $('#condList').innerHTML=CONDS.map(([k,n])=>slide(`<button class="cond cond--${k}" data-tag="${k}" data-label="${n}">${img('cond-'+k,'')}<h3>${n}</h3><span class="cond__go"><i data-lucide="arrow-up-right"></i></span></button>`)).join('');
   $('#sysList').innerHTML=SYSTEMS.map((s,i)=>`<button class="sys" role="tab" aria-selected="${!i}" tabindex="${i?-1:0}" data-sys="${s.toLowerCase()}" style="--i:${i}"><span>${img('sys-'+s.toLowerCase(),'')}</span><b>${s}</b></button>`).join('');

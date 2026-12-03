@@ -18,7 +18,7 @@ input,select,textarea,button{font:inherit;max-width:100%}
 .cat-pdf{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
 .cat-bar__row .field{flex:1 1 190px;width:auto;max-width:340px}
 .cat-count{margin:0 0 0 auto;color:#777;font-size:.9rem}
-.cat-more{display:flex;justify-content:center;margin:34px 0 8px}
+.cat-more{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:34px 0 8px}
 .cat-more[hidden],#more[hidden]{display:none}
 .cat-note{margin-top:22px}
 .btn--ghost{background:#fff;color:#B40023;border:1.5px solid #B40023}
@@ -72,5 +72,8 @@ input,select,textarea,button{font:inherit;max-width:100%}
 .page-card__image img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
 .page-card:hover .page-card__image img{transform:scale(1.05)}
 .page-card__image+h3{margin-top:0}
+.pcard__art>img,.test__art>img,.page-card__image img,.promo>img,.cond>img,.centre img,.detail-photo img{object-position:center 32%}
+.detail-photo{height:clamp(190px,32vw,360px);margin:18px 0 24px;border-radius:20px;overflow:hidden;background:var(--peach)}
+.detail-photo img{width:100%;height:100%;object-fit:cover}
 @media(max-width:640px){.test__art{height:112px}.page-card__image{height:150px;margin:-8px -8px 16px;border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.test__art>img,.page-card__image img{transition:none}}

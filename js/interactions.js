@@ -23,7 +23,7 @@ const UI = (()=>{
   function setCity(c,save=true){
     $('#locName').textContent=c;$('#locNote').textContent='Sample coverage';$('#citySelect').value=c;
     $('#cityName').innerHTML=`<span>Sample centres in</span> ${c}`;
-    const cards=CENTRE_ZONES.map((z,i)=>`<figure class="centre"><button data-centre="${c} ${z}"><img src="${GLPhotos.source(`centre-${(i+CITIES.indexOf(c))%5+1}`)}" alt="Photograph of diagnostic laboratory services" loading="lazy" decoding="async" draggable="false"></button><figcaption><b>${c} ${z}</b><small>Contact us for the nearest collection point</small></figcaption></figure>`).join('');
+    const cards=CENTRE_ZONES.map((z,i)=>`<figure class="centre"><button data-centre="${c} ${z}"><img src="${GLPhotos.source(`centre-${i+1}`)}" alt="Photograph of diagnostic laboratory services" loading="lazy" decoding="async" draggable="false"></button><figcaption><b>${c} ${z}</b><small>Contact us for the nearest collection point</small></figcaption></figure>`).join('');
     const m=$('#marquee');m.innerHTML=cards+cards;m.scrollLeft=0;
     $$('.centre',m).slice(5).forEach(f=>{f.setAttribute('aria-hidden','true');$('button',f).tabIndex=-1});
     $$('[data-city]').forEach(b=>b.classList.toggle('on',b.dataset.city===c));

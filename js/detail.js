@@ -17,6 +17,7 @@ else{
   ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,sku:p.code,category:p.dept||'Diagnostic test',description:desc,brand:{'@type':'Brand',name:'Granada Labs'},offers:{'@type':'Offer',priceCurrency:'INR',price:p.price,availability:'https://schema.org/InStock',seller:{'@type':'Organization',name:'Granada Labs'}}});
   document.head.append(ld);
   host.innerHTML=`<article class="detailbox"><span class="pill">${pk?'HEALTH PACKAGE':p.type==='season'?'SEASONAL TEST':'DIAGNOSTIC TEST'}</span><h1>${esc(p.name)}</h1>
+  <figure class="detail-photo"><img src="${GLPhotos.forProduct(p)}" alt="${esc(GLPhotos.altForProduct(p))}" loading="lazy" decoding="async"></figure>
   <p class="detail-lead">${pk&&p.inc?`A ${p.inc.length}-test health package in a single booking.`:pk?'A bundled health package. We confirm the exact inclusions when you book.':'A single diagnostic test with home or centre sample collection.'}</p>
   <div class="detailgrid"><div><b>${money(p.price)}</b>Net rate${save?` · <s>${money(p.mrp)}</s> MRP · ${save}% off`:''}</div>${p.report?`<div><b>${esc(p.report.replace(/^Report:\s*/,''))}</b>Report time</div>`:''}<div><b>${esc(p.code)}</b>Test code</div><div><b>${esc(p.dept||'—')}</b>Department</div></div>
   ${p.inc?`<h2>What’s included</h2><ul class="inc-list">${p.inc.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}
