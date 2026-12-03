@@ -50,7 +50,7 @@ const UI = (()=>{
     $('#findCentre').onclick=()=>info('Nearest centre',`Centre search for ${$('#citySelect').value} needs real addresses and coordinates. The gallery shows sample centres until they are supplied.`);
     accordion('#infoAcc',INFO);accordion('#faqAcc',FAQS);
     $('#footCols').innerHTML=Object.entries(FOOTER).map(([h,l])=>`<div><h3>${h}</h3>${l.map(x=>`<button data-foot="${x}">${x}</button>`).join('')}</div>`).join('');
-    $('#social').innerHTML=['facebook','instagram','linkedin','youtube'].map(s=>`<button class="icon-btn" data-social="${s}" aria-label="${s}"><i data-lucide="${s}"></i></button>`).join('');
+    $('#social').innerHTML=['facebook','instagram','linkedin','youtube'].map(s=>s==='instagram'?`<a class="icon-btn ig" href="https://www.instagram.com/granadahealthlabs/" target="_blank" rel="noopener" aria-label="Instagram @granadahealthlabs"><i data-lucide="instagram"></i></a>`:`<button class="icon-btn" data-social="${s}" aria-label="${s}"><i data-lucide="${s}"></i></button>`).join('');
     $('#news').addEventListener('submit',e=>{e.preventDefault();const i=$('#email'),m=$('#newsMsg'),ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value.trim());i.setAttribute('aria-invalid',!ok);m.className=ok?'ok':'bad';m.textContent=ok?'That email looks valid. Subscriptions are not connected in this demo, so nothing was sent or saved.':'Enter an email address in the form name@example.com.';if(!ok)i.focus()});
     const routes={'Diagnostic Tests':'#tests','Health Checkups':'#checkups','Our Laboratories':'#centres','Corporate Wellness':'#partners','Healthcare Professionals':'#partners','Corporate Partnerships':'#partners'};
     document.addEventListener('click',e=>{
