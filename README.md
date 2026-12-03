@@ -7,7 +7,7 @@ Open `index.html` or run `python -m http.server 8000` from this folder.
 Home, Lab Tests, Health Packages, Health Categories, Centres, About, For Doctors, Corporate Healthcare, Careers, Health Insights, FAQs, My Account, Cart, reusable Test Detail, reusable Package Detail, and Admin Demo.
 
 ## Important production limitations
-This is a front-end concept only. Catalogue details, prices, parameter counts, timings, centre records and trust claims are sample placeholders. The demo currently uses each catalogue MRP as its displayed payable price; no additional reference-price discount is fabricated. Verify all amounts with the laboratory before launch. Authentication, booking, checkout, payments, reports, admin persistence, doctor/corporate portals and secure patient records are not connected to a backend. Do not enter real patient data or use this for clinical decisions. Before launch, integrate a secure backend, payment provider, verified laboratory data, medical review, privacy/security controls, audit logs and applicable Indian compliance requirements.
+This is a front-end concept only. Catalogue details, prices, parameter counts, timings, centre records and trust claims are sample placeholders. Catalogue offer prices retain the existing displayed amounts; original prices are shown ₹500 higher. Verify all amounts with the laboratory before launch. Authentication, booking, checkout, payments, reports, admin persistence, doctor/corporate portals and secure patient records are not connected to a backend. Do not enter real patient data or use this for clinical decisions. Before launch, integrate a secure backend, payment provider, verified laboratory data, medical review, privacy/security controls, audit logs and applicable Indian compliance requirements.
 
 The fictional Granada Labs name must be checked for trademark/domain availability. Original SVG illustrations and bundled GSAP, ScrollTrigger, Lenis, GSAP Flip and Lucide assets are retained.
 
@@ -31,7 +31,7 @@ WhatsApp only delivers the lead when the visitor taps *Send*. For reliable captu
 
 ## System-by-System card loop (added)
 - `js/sysloop.js`, `css/sysloop.css` (+ `js/vendor/Draggable.min.js`, GSAP 3.12.5) load on `index.html` only.
-- The "Explore Your Health, System by System" section pins while you scroll; the 10 system cards run on GSAP's seamless-loop technique. The centred card drives the existing `showSystem()` panel (tests, prices, Add to Cart).
+- The "Explore Your Health, System by System" section pins while you scroll; the 10 system cards run on GSAP's seamless-loop technique. The centred card drives the existing `showSystem()` panel (tests, prices, Add +).
 - Also works with drag/swipe, Prev/Next, ←/→ keys and tapping a side card. Scrolling stops on the nearest card.
 - Falls back to the original tab row when `prefers-reduced-motion` is set, the viewport is under 620px tall, or a library fails to load.
 - Tune in `sysloop.js`: `spacing` (card density) and `perCard()` (scroll distance per card).

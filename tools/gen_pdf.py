@@ -44,23 +44,23 @@ doc.addPageTemplates([PageTemplate(id='first',frames=[fr],onPage=first,autoNextP
 S=[]
 logo=Image(SITE+'/assets/images/granada-logo.png',width=54*mm,height=54*mm*370/1540,hAlign='LEFT')
 S+= [logo,Spacer(1,5*mm),Paragraph('Test &amp; Health Package Price List',h1),Spacer(1,2*mm),
- Paragraph('Know more. Worry less. Transparent net rates for diagnostic tests and preventive health packages, with home sample collection and WhatsApp booking.',st('l',fontSize=9.5,leading=14,textColor=GREY)),Spacer(1,5*mm)]
+ Paragraph('Know more. Worry less. Transparent offer prices for diagnostic tests and preventive health packages, with home sample collection and WhatsApp booking.',st('l',fontSize=9.5,leading=14,textColor=GREY)),Spacer(1,5*mm)]
 ct=Table([[Paragraph('<b>Book / enquire</b>',st('x',fontName='DVB',textColor=CR,fontSize=9)),'',''],
  [Paragraph(f"<b>Call / WhatsApp</b><br/>{CONTACT['phone']}",cell),Paragraph(f"<b>Email</b><br/>{CONTACT['email']}",cell),Paragraph(f"<b>Address</b><br/>{CONTACT['addr']}",cell)]],colWidths=[55*mm,60*mm,None])
 ct._argW[2]=W-2*M-115*mm
 ct.setStyle(TableStyle([('SPAN',(0,0),(-1,0)),('BACKGROUND',(0,0),(-1,-1),CREAM),('BOX',(0,0),(-1,-1),.8,CR),('LEFTPADDING',(0,0),(-1,-1),8),('RIGHTPADDING',(0,0),(-1,-1),8),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6),('VALIGN',(0,0),(-1,-1),'TOP')]))
-S+=[ct,Spacer(1,4*mm),Paragraph('How to read this list: <b>Net rate</b> is the price you pay; <b>MRP</b> is the maximum retail price. All prices are in Indian rupees (₹). Report times are typical and start from sample receipt at the laboratory. Prices are subject to revision — final price is confirmed when you book. This list is for information and is not medical advice; consult your doctor to choose tests.',small),Spacer(1,6*mm)]
+S+=[ct,Spacer(1,4*mm),Paragraph('How to read this list: <b>Offer price</b> is the price you pay; the <b>original price</b> is shown struck through and is ₹500 higher. All prices are in Indian rupees (₹). Report times are typical and start from sample receipt at the laboratory. Prices are subject to revision — final price is confirmed when you book. This list is for information and is not medical advice; consult your doctor to choose tests.',small),Spacer(1,6*mm)]
 def band(t):
     tb=Table([[Paragraph(t,h2)]],colWidths=[W-2*M]); tb.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),CR),('LEFTPADDING',(0,0),(-1,-1),8),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),5)])); return tb
-def head(): return [Paragraph('<b>Code</b>',st('hh',fontName='DVB',fontSize=7.6,textColor=CR)),Paragraph('<b>Test</b>',st('hh2',fontName='DVB',fontSize=7.6,textColor=CR)),Paragraph('<b>Report</b>',st('hh3',fontName='DVB',fontSize=7.6,textColor=CR)),Paragraph('<b>MRP</b>',st('hh4',fontName='DVB',fontSize=7.6,textColor=CR,alignment=2)),Paragraph('<b>Net rate</b>',st('hh5',fontName='DVB',fontSize=7.6,textColor=CR,alignment=2))]
+def head(): return [Paragraph('<b>Code</b>',st('hh',fontName='DVB',fontSize=7.6,textColor=CR)),Paragraph('<b>Test</b>',st('hh2',fontName='DVB',fontSize=7.6,textColor=CR)),Paragraph('<b>Report</b>',st('hh3',fontName='DVB',fontSize=7.6,textColor=CR)),Paragraph('<b>Original price</b>',st('hh4',fontName='DVB',fontSize=7.2,textColor=CR,alignment=2)),Paragraph('<b>Offer price</b>',st('hh5',fontName='DVB',fontSize=7.2,textColor=CR,alignment=2))]
 num=st('n',alignment=2); numb=st('nb',alignment=2,fontName='DVB',textColor=CR)
 def table(items):
     rows=[head()]
     for p in items:
         rep=(p.get('report') or '—').replace('Report: ','')
-        rows.append([Paragraph(p['code'],st('cd',fontSize=7.4,textColor=GREY)),Paragraph(p['name'],cell),Paragraph(rep,st('rp',fontSize=7.6,leading=10)),Paragraph(money(p['mrp']),num),Paragraph(money(p['price']),numb)])
-    t=Table(rows,colWidths=[19*mm,None,30*mm,19*mm,21*mm],repeatRows=1)
-    t._argW[1]=W-2*M-(19+30+19+21)*mm
+        rows.append([Paragraph(p['code'],st('cd',fontSize=7.4,textColor=GREY)),Paragraph(p['name'],cell),Paragraph(rep,st('rp',fontSize=7.6,leading=10)),Paragraph(f'<strike>{money(p["mrp"])}</strike>',num),Paragraph(money(p['price']),numb)])
+    t=Table(rows,colWidths=[19*mm,None,30*mm,27*mm,23*mm],repeatRows=1)
+    t._argW[1]=W-2*M-(19+30+27+23)*mm
     sty=[('LINEBELOW',(0,0),(-1,0),1,CR),('LINEBELOW',(0,1),(-1,-1),.25,colors.HexColor('#e6d3d6')),('VALIGN',(0,0),(-1,-1),'MIDDLE'),('TOPPADDING',(0,0),(-1,-1),3.2),('BOTTOMPADDING',(0,0),(-1,-1),3.2),('LEFTPADDING',(0,0),(-1,-1),4),('RIGHTPADDING',(0,0),(-1,-1),4)]
     for i in range(2,len(rows),2): sty.append(('BACKGROUND',(0,i),(-1,i),colors.HexColor('#FEF8F9')))
     t.setStyle(TableStyle(sty)); return t

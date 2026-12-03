@@ -72,7 +72,7 @@
   <div class="pcard__foot">
     <div class="pcard__price">${priceHTML(p)}</div>
     <div class="pcard__act">
-      <button type="button" class="pcard__add" data-add="${p.id}">Add to cart</button>
+      <button type="button" class="pcard__add" data-add="${p.id}">Add +</button>
       <button type="button" class="wa-mini" data-wa-item="${p.id}" aria-label="Book ${esc(p.name)} on WhatsApp" title="Book on WhatsApp">${window.GL ? GL.icon : ''}</button>
       <button type="button" class="pcard__view" data-quick="p:${p.id}">View details ${svg('arrow', 15)}</button>
     </div>
@@ -126,8 +126,8 @@
   const mini = (p, photo) => `<div class="pq__mini">
     <button type="button" class="pq__minimain" data-pq-go="p:${p.id}">
     <span class="pq__mininame"><b>${esc(p.name)}</b><small>${esc(kindOf(p))}${p.inc ? ' · ' + p.inc.length + ' tests' : ''}</small></span></button>
-    <span class="pq__miniprice num">${money(p.price)}</span>
-    <button type="button" class="pq__miniadd" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart">Add</button></div>`;
+    <span class="pq__miniprice num"><s>${money(p.mrp)}</s> ${money(p.price)}</span>
+    <button type="button" class="pq__miniadd" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart">Add +</button></div>`;
 
   function productView(p) {
     const a = art(p), ad = areas(p), au = audience(p);
@@ -153,14 +153,14 @@
       ${ad.length ? `<h4>Health areas</h4><div class="pq__areas">${ad.map(t => `<span class="pq__area"><span class="pq__area-icon">${svg('tag', 16)}</span><b>${TAGNAME[t]}</b></span>`).join('')}</div>` : ''}
       ${au.length ? `<h4>Often explored by</h4><div class="pq__chips">${au.map(t => `<span>${TAGNAME[t]}</span>`).join('')}</div>` : ''}
       ${rel.length ? `<h4>Related options</h4><div class="pq__list">${rel.map(x => mini(x, relPhotos[x.id])).join('')}</div>` : ''}
-      <p class="pq__note">Net rates in ₹. Final price, sample requirements and preparation are confirmed at booking. Not medical advice.</p>
+      <p class="pq__note">Offer prices in ₹. Original prices are ₹500 higher. Final prices, sample requirements and preparation are confirmed at booking. Not medical advice.</p>
     </div>
     <div class="pq__bar">
       <div class="pcard__price">${priceHTML(p)}</div>
       <div class="pq__acts">
         <a class="pq__full" href="${p.type==='checkup'?'package-detail.html':'test-detail.html'}?id=${encodeURIComponent(p.id)}">Full page ${svg('arrow', 15)}</a>
         <button type="button" class="wa-mini" data-wa-item="${p.id}" aria-label="Book on WhatsApp" title="Book on WhatsApp">${window.GL ? GL.icon : ''}</button>
-        <button type="button" class="pcard__add pq__cta" data-add="${p.id}">${svg('cart', 17)} Add to cart</button>
+        <button type="button" class="pcard__add pq__cta" data-add="${p.id}">Add +</button>
       </div>
     </div>
   </div>`;
@@ -183,7 +183,7 @@
       </div>
       ${pk.length ? `<h4>Health packages</h4><div class="pq__list">${pk.slice(0, 8).map(p => mini(p, featuredPhotos[p.id])).join('')}</div>` : ''}
       ${tests.length ? `<h4>Diagnostic tests</h4><div class="pq__list">${tests.slice(0, 12).map(p => mini(p, featuredPhotos[p.id])).join('')}</div>${tests.length > 12 ? `<p class="pq__note">Showing 12 of ${tests.length} tests.</p>` : ''}` : ''}
-      <p class="pq__note">Test selection should be guided by a qualified clinician. Net rates in ₹.</p>
+      <p class="pq__note">Test selection should be guided by a qualified clinician. Offer prices in ₹.</p>
     </div>
     <div class="pq__bar">
       <span class="pq__count num">${list.length} options</span>

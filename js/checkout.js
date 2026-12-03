@@ -39,7 +39,7 @@
               <li class="co__line" data-id="${esc(p.id)}">
                 <div><b>${esc(p.name)}</b><small>${p.type === 'checkup' ? 'Health package' : 'Diagnostic test'}${p.params ? ' · ' + p.params + ' parameter' + (p.params > 1 ? 's' : '') : ''}</small></div>
                 <div class="co__qty" role="group" aria-label="Quantity for ${esc(p.name)}"><button type="button" data-d="-1" aria-label="Decrease quantity">−</button><span aria-live="polite">${n}</span><button type="button" data-d="1" aria-label="Increase quantity">+</button></div>
-                <div class="co__price">${money(p.price * n)}</div>
+                <div class="co__price"><s>${money(p.mrp * n)}</s><br>${money(p.price * n)}</div>
                 <button type="button" class="co__rm" data-d="-99">Remove</button>
               </li>`).join('')}
             </ul>
@@ -68,7 +68,7 @@
         </div>
         <aside class="co__aside"><section class="co__card" aria-labelledby="coSum">
           <h2 id="coSum">Order summary</h2>
-          <div class="co__sum">${T.mrp > T.price ? `<div><span>List price</span><span>${money(T.mrp)}</span></div><div class="save"><span>You save</span><span>${money(T.mrp - T.price)}</span></div>` : ''}<div class="grand"><span>Total</span><span>${money(T.price)}</span></div></div>
+          <div class="co__sum">${T.mrp > T.price ? `<div><span>Original price</span><span><s>${money(T.mrp)}</s></span></div><div class="save"><span>You save</span><span>${money(T.mrp - T.price)}</span></div>` : ''}<div class="grand"><span>Total</span><span>${money(T.price)}</span></div></div>
           <button class="wa-btn" type="submit" form="coForm">${GL.icon} Book on WhatsApp</button>
           <ul class="co__trust">
             <li><i data-lucide="message-circle"></i><span>Your request opens in WhatsApp — tap <b>Send</b> and our team replies to confirm.</span></li>

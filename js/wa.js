@@ -44,8 +44,8 @@
 
   function bookingText(l) {
     const t = ['Hello Granada Labs 👋', `I'd like to book the following (Ref ${l.id}):`, ''];
-    l.items.forEach((it, i) => t.push(`${i + 1}. ${it.name} × ${it.qty} — ${money(it.price * it.qty)}`));
-    t.push('', `*Total: ${money(l.total)}*` + (l.mrp > l.total ? ` (list price ${money(l.mrp)})` : ''));
+    l.items.forEach((it, i) => t.push(`${i + 1}. ${it.name} × ${it.qty} — ${money(it.price * it.qty)}${it.mrp > it.price ? ` (original price ${money(it.mrp * it.qty)})` : ''}`));
+    t.push('', `*Total: ${money(l.total)}*` + (l.mrp > l.total ? ` (original price ${money(l.mrp)})` : ''));
     if (l.name || l.phone || l.city || l.mode || l.address || l.date || l.slot || l.notes) t.push('');
     if (l.name) t.push(`*Name:* ${l.name}`);
     if (l.phone) t.push(`*Mobile:* ${l.phone}`);
@@ -58,7 +58,7 @@
     if (utm().utm_source) t.push(`(via ${utm().utm_source})`);
     return t.join('\n');
   }
-  const itemRow = ({ p, q }) => ({ id: p.id, name: p.name, qty: q, price: p.price });
+  const itemRow = ({ p, q }) => ({ id: p.id, name: p.name, qty: q, price: p.price, mrp: p.mrp });
 
   /* Booking from the checkout form */
   function booking(details) {
@@ -76,8 +76,8 @@
   /* One product, straight from a card or detail page */
   function quickItem(p) {
     const id = ref();
-    saveLead({ id, ts: Date.now(), type: 'item', items: [{ id: p.id, name: p.name, qty: 1, price: p.price }], total: p.price, mrp: p.mrp, source: source(), utm: utm() });
-    return open(`Hello Granada Labs 👋\nI'm interested in *${p.name}* (${money(p.price)}, Ref ${id}).\nCould you share slot availability and sample-collection options?` + (utm().utm_source ? `\n(via ${utm().utm_source})` : ''));
+    saveLead({ id, ts: Date.now(), type: 'item', items: [{ id: p.id, name: p.name, qty: 1, price: p.price, mrp: p.mrp }], total: p.price, mrp: p.mrp, source: source(), utm: utm() });
+    return open(`Hello Granada Labs 👋\nI'm interested in *${p.name}* (offer ${money(p.price)}, original ${money(p.mrp)}, Ref ${id}).\nCould you share slot availability and sample-collection options?` + (utm().utm_source ? `\n(via ${utm().utm_source})` : ''));
   }
   /* Floating button / generic CTA */
   function general() {

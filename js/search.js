@@ -20,7 +20,7 @@ function createSearch(root,n){
     clear.hidden=!input.value; ph.hidden=!!input.value;
     const cats=[...new Set(match(q).flatMap(p=>p.tags))].slice(0,4);
     label.innerHTML=!q?'Popular searches':found.length?'Matching categories: '+cats.map(c=>`<button type="button" data-cat="${c}">${c}</button>`).join(''):'';
-    list.innerHTML=found.length?found.map((p,i)=>`<li id="o${n}-${i}" role="option" aria-selected="false" data-i="${i}" style="--i:${i}"><i data-lucide="${p.type==='checkup'?'clipboard-check':'flask-conical'}"></i><span><b>${mark(p.name,q)}</b><small>${kind[p.type]}</small></span><span class="num">${money(p.price)}</span></li>`).join('')
+    list.innerHTML=found.length?found.map((p,i)=>`<li id="o${n}-${i}" role="option" aria-selected="false" data-i="${i}" style="--i:${i}"><i data-lucide="${p.type==='checkup'?'clipboard-check':'flask-conical'}"></i><span><b>${mark(p.name,q)}</b><small>${kind[p.type]}</small></span><span class="num"><s>${money(p.mrp)}</s> ${money(p.price)}</span></li>`).join('')
       :`<li class="search__empty" role="presentation"><i data-lucide="search-x"></i><b>No results for “${esc(q)}”</b><small>Try “thyroid”, “vitamin” or “full body”.</small></li>`;
     icons();
   }

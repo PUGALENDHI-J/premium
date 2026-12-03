@@ -9,7 +9,7 @@ const UI = (()=>{
   }
   function close(){if(!sheet.classList.contains('open'))return;sheet.classList.remove('open');sheet.inert=true;sheet.dataset.view='';$('#scrim').classList.remove('on');document.documentElement.classList.remove('locked');window.lenis&&lenis.start();back&&back.focus({preventScroll:true})}
   function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(t);t=setTimeout(()=>el.classList.remove('on'),2600)}
-  const list=(title,arr)=>open(title,arr.length?`<ul class="lines">${arr.slice(0,40).map(row).join('')}</ul>${arr.length>40?`<p class="note"><a href="tests.html"><b>Showing 40 of ${arr.length} — browse the full price list →</b></a></p>`:''}<p class="note">Net rates in ₹. Final price confirmed at booking.</p>`:'<div class="empty"><i data-lucide="search-x"></i><h3>Nothing found</h3><p>Try a different word, such as “thyroid”.</p></div>');
+  const list=(title,arr)=>open(title,arr.length?`<ul class="lines">${arr.slice(0,40).map(row).join('')}</ul>${arr.length>40?`<p class="note"><a href="tests.html"><b>Showing 40 of ${arr.length} — browse the full price list →</b></a></p>`:''}<p class="note">Offer prices in ₹. Final price confirmed at booking.</p>`:'<div class="empty"><i data-lucide="search-x"></i><h3>Nothing found</h3><p>Try a different word, such as “thyroid”.</p></div>');
   const tag=(c,label)=>{const tags=c.split(' ');list((label||c[0].toUpperCase()+c.slice(1))+' tests',PRODUCTS.filter(p=>tags.some(x=>p.tags.includes(x))))};
   const info=(title,text)=>open(title,`<p>${text}</p>`);
   function go(sel){close();const el=$(sel);window.lenis?lenis.scrollTo(el,{offset:-70,force:true}):el.scrollIntoView({behavior:reduced?'auto':'smooth'})}

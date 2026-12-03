@@ -15,7 +15,7 @@ const Cart = (()=>{
     const b=$('#badge'); b.textContent=count(); b.classList.toggle('on',count()>0);
     if(bump){b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
     $$('[data-add]').forEach(btn=>{const has=!!items[btn.dataset.add];btn.classList.toggle('added',has);
-      btn.innerHTML=has?'<i data-lucide="check"></i> Added':'<i data-lucide="plus"></i> Add to Cart';
+      btn.innerHTML=has?'<i data-lucide="check"></i> Added':'Add +';
       btn.setAttribute('aria-label',(has?'Added, view cart: ':'Add to cart: ')+byId(btn.dataset.add).name)});
     icons();
   }
@@ -23,8 +23,8 @@ const Cart = (()=>{
   function change(id,d){items[id]=Math.min(10,(items[id]||0)+d);if(items[id]<=0)delete items[id];sync(d>0);render();}
   function html(){
     if(!count()) return '<div class="empty"><i data-lucide="shopping-bag"></i><h3>Your cart is empty</h3><p>Add a test or checkup to see it here.</p><button class="btn" data-go="#tests">Browse tests</button></div>';
-    return '<ul class="lines">'+Object.entries(items).map(([id,q])=>{const p=byId(id);return `<li><div><b>${p.name}</b><span class="num">${money(p.price*q)}</span></div><div class="qty"><button data-qty="${id}" data-d="-1" aria-label="Decrease ${p.name}">−</button><span class="num">${q}</span><button data-qty="${id}" data-d="1" aria-label="Increase ${p.name}">+</button><button class="link" data-qty="${id}" data-d="-99">Remove</button></div></li>`}).join('')+
-    `</ul><dl class="sum">${total('mrp')>total('price')?`<div><dt>List price</dt><dd class="num">${money(total('mrp'))}</dd></div><div class="save"><dt>You save</dt><dd class="num">${money(total('mrp')-total('price'))}</dd></div>`:''}<div class="grand"><dt>Total</dt><dd class="num">${money(total('price'))}</dd></div></dl><div class="sheet__cta"><a class="wa-btn" href="cart.html">${window.GL?GL.icon:''} Checkout on WhatsApp</a><button type="button" class="quick" data-wa-quick>Or send my cart without details</button></div><p class="note">Final price and slot are confirmed by our team on WhatsApp. No online payment.</p>`;
+    return '<ul class="lines">'+Object.entries(items).map(([id,q])=>{const p=byId(id);return `<li><div><b>${p.name}</b><span class="num"><s>${money(p.mrp*q)}</s> ${money(p.price*q)}</span></div><div class="qty"><button data-qty="${id}" data-d="-1" aria-label="Decrease ${p.name}">−</button><span class="num">${q}</span><button data-qty="${id}" data-d="1" aria-label="Increase ${p.name}">+</button><button class="link" data-qty="${id}" data-d="-99">Remove</button></div></li>`}).join('')+
+    `</ul><dl class="sum">${total('mrp')>total('price')?`<div><dt>Original price</dt><dd class="num"><s>${money(total('mrp'))}</s></dd></div><div class="save"><dt>You save</dt><dd class="num">${money(total('mrp')-total('price'))}</dd></div>`:''}<div class="grand"><dt>Total</dt><dd class="num">${money(total('price'))}</dd></div></dl><div class="sheet__cta"><a class="wa-btn" href="cart.html">${window.GL?GL.icon:''} Checkout on WhatsApp</a><button type="button" class="quick" data-wa-quick>Or send my cart without details</button></div><p class="note">Final price and slot are confirmed by our team on WhatsApp. No online payment.</p>`;
   }
   function render(){ if($('#sheet').dataset.view==='cart'){$('#sheetBody').innerHTML=html();icons()} }
   const open = ()=>UI.sheet('Your cart',html(),'cart');

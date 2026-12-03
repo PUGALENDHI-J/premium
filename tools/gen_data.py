@@ -93,16 +93,20 @@ for pid in ('sgo850','pk032','pk038','pk031'):
     for p in pk:
         if p['id']==pid: p['feat']=1
 allp=IMG_PK+pk+rest
-for p in allp: p['price']=p['mrp']
+for p in allp:
+    p['price']=p['mrp']
+    p['mrp']=p['price']+500
 js='const PRODUCTS = '+json.dumps(allp,ensure_ascii=False,separators=(',',':'))+';\n'
 d=open(SITE+'/js/data.js',encoding='utf8').read()
 if 'const P = (id' in d:
     a=d.index('/* All sample content'); b=d.index('const PROMOS')
-    d=d[:a]+'/* Catalogue price uses MRP as the actual payable price. Regenerate with tools/gen_data.py. */\n'+js+d[b:]
+    d=d[:a]+'/* Existing catalogue prices are payable offers; original price is offer + ₹500. Regenerate with tools/gen_data.py. */\n'+js+d[b:]
 else:
     a=d.index('const PRODUCTS'); b=d.index('const PROMOS'); d=d[:a]+js+d[b:]
 d=d.replace('/* Catalogue: Granada Labs price list (Karnataka net rates 2024-25). Net rate = price, MRP = struck-through. Regenerate with build/gen_data.py */',
-            '/* Catalogue price uses MRP as the actual payable price. Regenerate with tools/gen_data.py. */')
+            '/* Existing catalogue prices are payable offers; original price is offer + ₹500. Regenerate with tools/gen_data.py. */')
+d=d.replace('/* Catalogue price uses MRP as the actual payable price. Regenerate with tools/gen_data.py. */',
+            '/* Existing catalogue prices are payable offers; original price is offer + ₹500. Regenerate with tools/gen_data.py. */')
 open(SITE+'/js/data.js','w',encoding='utf8').write(d)
 with open('./tools/products.json','w',encoding='utf8') as f:
     json.dump(allp,f,ensure_ascii=False)
