@@ -1,9 +1,0 @@
-/* Shared card-loop layout (js/cardloop.js). Items are absolutely placed around the rail's centre;
-   the engine writes transform / opacity only, so every frame stays on the GPU. */
-.cat-rail.is-cardloop{clip-path:inset(-48px -3px -64px -3px);touch-action:pan-y;cursor:grab;outline-offset:6px}
-.cat-rail.is-cardloop .cat-track{position:relative;display:block;width:100%}
-.cat-rail.is-cardloop .cat-item{position:absolute;left:50%;top:0;flex:none;backface-visibility:hidden;will-change:transform,opacity;transition:none;transform-origin:50% 80%}
-.cat-rail.is-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
-.cat-rail.is-dragging *{pointer-events:none}
-/* section backgrounds were scrubbed with JS on every scroll frame (repaints); now static */
-#discover{background:#FFF6EA}#tests{background:#FDEDEF}#faq{background:#FFF3F4}

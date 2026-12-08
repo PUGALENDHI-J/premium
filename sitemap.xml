@@ -1,40 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.granadahealthlabs.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-<url><loc>https://www.granadahealthlabs.com/tests.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.granadahealthlabs.com/packages.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.granadahealthlabs.com/categories.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://www.granadahealthlabs.com/centres.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://www.granadahealthlabs.com/about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://www.granadahealthlabs.com/faq.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://www.granadahealthlabs.com/blogs.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://www.granadahealthlabs.com/doctors.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://www.granadahealthlabs.com/corporate.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://www.granadahealthlabs.com/careers.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://www.granadahealthlabs.com/genetic-testing.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=drl049</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=drl053</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=drl083</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=drl082</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=lab56</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=pk024</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=pk135</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=pk027</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=pk019</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=pk032</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=p15</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=pk026</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=pk038</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=pk0118</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=pk020</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=p29</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=pk028</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=lab38</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=p4</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=pk031</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=pk029</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=p1</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=sgo850</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=sgo131</loc><priority>0.6</priority></url>
-<url><loc>https://www.granadahealthlabs.com/package-detail.html?id=p26</loc><priority>0.6</priority></url>
+  <url><loc>https://sktoursandholidays.tours/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
+  <url><loc>https://sktoursandholidays.tours/packages/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://sktoursandholidays.tours/packages/port-blair-heritage/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://sktoursandholidays.tours/packages/neil-island-escape/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://sktoursandholidays.tours/packages/havelock-retreat/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://sktoursandholidays.tours/packages/baratang-limestone-caves/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://sktoursandholidays.tours/packages/nicobar-explorer/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://sktoursandholidays.tours/destinations/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sktoursandholidays.tours/destinations/port-blair/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sktoursandholidays.tours/destinations/havelock/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sktoursandholidays.tours/destinations/neil-island/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sktoursandholidays.tours/destinations/baratang/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sktoursandholidays.tours/destinations/ross-north-bay/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sktoursandholidays.tours/destinations/nicobar/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sktoursandholidays.tours/experiences/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sktoursandholidays.tours/about/</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://sktoursandholidays.tours/contact/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
 </urlset>

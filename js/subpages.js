@@ -1,5 +1,0 @@
-(()=>{const app=document.querySelector('#pageApp');if(!app)return;
-const decorate=()=>{const grid=app.querySelector('.page-grid');if(grid&&grid.children.length>3&&!grid.classList.contains('no-rail')){grid.classList.add('page-rail');if(!app.querySelector('.rail-hint')){const hint=document.createElement('p');hint.className='rail-hint';hint.textContent='Swipe or scroll to explore more';grid.before(hint)}}app.querySelectorAll('.page-card,.form-panel,.page-search').forEach((el,i)=>{if(!el.classList.contains('reveal')){el.classList.add('reveal');el.style.transitionDelay=Math.min(i%5,4)*70+'ms'}});const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');obs.unobserve(e.target)}}),{threshold:.12});app.querySelectorAll('.reveal:not(.in-view)').forEach(el=>obs.observe(el));};
-decorate();new MutationObserver(decorate).observe(app,{childList:true,subtree:true});
-const hero=document.querySelector('.page-hero .wrap');if(hero&&!hero.querySelector('.hero-orbit')){const orbit=document.createElement('span');orbit.className='hero-orbit';orbit.setAttribute('aria-hidden','true');hero.append(orbit)}
-})();
