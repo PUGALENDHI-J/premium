@@ -426,3 +426,49 @@ footer .btn-wa .wa-ico{width:18px;height:18px}
  .about-pics{height:360px}
 }
 @media (max-width:620px){.ticks,.incl,.minis{grid-template-columns:1fr}.day{grid-template-columns:64px 1fr;gap:12px}.itin::before{left:31px}footer .cols{grid-template-columns:1fr}}
+
+/* ---- Home package cards v2 ---- */
+.pkg-sec{position:relative;background:linear-gradient(180deg,#fff 0%,#f3fbfb 100%)}
+.pk-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:-16px auto 38px}
+.pk-chips a{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--deep);font-weight:600;font-size:14px;box-shadow:0 6px 18px #17365f0d;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.pk-chips a .ic{width:16px;height:16px;color:var(--sea);transition:color .2s}
+.pk-chips a:hover{transform:translateY(-2px);background:var(--deep);border-color:var(--deep);color:#fff}
+.pk-chips a:hover .ic{color:var(--sun)}
+.pk-grid{grid-template-columns:repeat(3,1fr);gap:28px}
+.pk2{border-radius:24px;border:1px solid #17365f0f;box-shadow:0 10px 30px #17365f12}
+.pk2 .pic{aspect-ratio:16/11;clip-path:none;display:block}
+.pk2 .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b1f3a33 0%,transparent 30%,transparent 50%,#0b1f3acc 100%);pointer-events:none}
+.pk2 .tag,.pk2 .days,.pk2 .route{z-index:2}
+.pk2 .tag{background:#ffffffe6;color:var(--deep);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px #0b1f3a26;padding:6px 12px}
+.pk2 .tag .ic{color:var(--coral)}
+.pk2 .tag.gold{background:linear-gradient(135deg,var(--sun),var(--gold));color:var(--deep)}
+.pk2 .tag.gold .ic{color:var(--deep)}
+.pk2 .days{display:inline-flex;align-items:center;gap:6px;background:#0b1f3a8c;color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #ffffff38;padding:6px 12px}
+.pk2 .days .ic{width:13px;height:13px;color:var(--sun)}
+.pk2 .route{position:absolute;left:16px;right:16px;bottom:14px;display:flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:13.5px;text-shadow:0 1px 6px #0006}
+.pk2 .route .ic{width:15px;height:15px;color:var(--sun);flex:none}
+.pk2 .route .ar{opacity:.7;font-weight:400}
+.pk2 .body{padding:20px 22px 22px;gap:12px}
+.pk2 h3{font-size:20px;line-height:1.25}
+.pk2 .meta{display:flex;flex-wrap:wrap;gap:6px}
+.pk2 .meta span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--deep);background:#eef7f7;border-radius:8px;padding:5px 9px}
+.pk2 .meta .ic{width:13px;height:13px;color:var(--sea)}
+.pk2 ul{gap:6px;font-size:14px;color:var(--ink)}
+.pk2 li .ic{width:16px;height:16px;padding:2px;border-radius:50%;background:#1ba6ad1f;margin-top:2px;flex:none}
+.pk2 .foot{display:grid;grid-template-columns:1fr;gap:14px;border-top:1px solid var(--line);padding-top:16px}
+.pk2 .btns{display:grid;grid-template-columns:1fr 1fr}
+.pk2 .price small{text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;font-weight:600}
+.pk2 .price b{font-size:24px;line-height:1.1;background:linear-gradient(135deg,var(--deep),var(--sea));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pk2 .price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:4px}.pk2 .price small{flex-basis:100%}
+.pk2 .price i{font-style:normal;font-size:12.5px;font-weight:500;color:var(--mute)}
+.pk2 .btns{gap:8px}
+.pk2 .btn{padding:10px 15px;font-size:13px;gap:6px}
+.pk2 .btn-line{border-width:1.5px}
+.pk2 .btn-line .ic{width:14px;height:14px;transition:transform .2s}
+.pk2 .btn-line:hover .ic{transform:translateX(3px)}
+.pk2 .btn-wa .wa-ico{width:16px;height:16px}
+.pk2.pk-top{border-color:#f2a53166;box-shadow:0 14px 36px #f2a53126}
+.pk-note{text-align:center;font-size:12.5px;color:var(--mute);margin:26px auto 0;max-width:640px}
+.pkg-sec .center{margin-top:18px}
+@media (max-width:1060px){.pk-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.pk-grid{grid-template-columns:1fr;gap:22px}.pk-chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 2px 8px;margin-bottom:26px;scrollbar-width:none}.pk-chips::-webkit-scrollbar{display:none}.pk-chips a{flex:none}}
