@@ -6,6 +6,13 @@ RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+RewriteRule ^experiences/?$ /activities/ [L,R=301]
+RewriteRule ^destinations/ross-north-bay/?$ /destinations/ross-island/ [L,R=301]
+RewriteRule ^packages/port-blair-heritage/?$ /packages/discover-andaman/ [L,R=301]
+RewriteRule ^packages/neil-island-escape/?$ /packages/neil-island-tour/ [L,R=301]
+RewriteRule ^packages/havelock-retreat/?$ /packages/havelock-island-tour/ [L,R=301]
+RewriteRule ^packages/baratang-limestone-caves/?$ /packages/baratang-diglipur-explorer/ [L,R=301]
+RewriteRule ^packages/nicobar-explorer/?$ /destinations/nicobar/ [L,R=301]
 </IfModule>
 <IfModule mod_expires.c>
 ExpiresActive On
