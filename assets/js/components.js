@@ -129,6 +129,16 @@ function fitRows(el){
   new MutationObserver(run).observe(el, {childList:true}); run();
 }
 
+/* Swipe row: becomes a sideways-scrolling row on phones (mobile.css), stays a grid on desktop.
+   `bar` adds a thin gold scroll indicator. */
+function swipeRow(el, bar){
+  if(!el) return; el.classList.add("swipe"); if(!bar) return;
+  const b = document.createElement("div"); b.className = "swipe-bar"; b.setAttribute("aria-hidden","true"); b.innerHTML = "<i></i>"; el.after(b);
+  const i = b.firstChild, draw = () => { const max = el.scrollWidth - el.clientWidth; b.style.visibility = max>4 ? "" : "hidden"; if(max>4) i.style.transform = `translateX(${el.scrollLeft/max*(b.clientWidth - i.clientWidth)}px)`; };
+  el.addEventListener("scroll", draw, {passive:true}); addEventListener("resize", draw);
+  new MutationObserver(()=>{ el.scrollLeft = 0; draw(); }).observe(el, {childList:true}); draw();
+}
+
 /* ---------------- Category tiles ---------------- */
 function catTile(c, i){
   const big = i===0, n = c.kind==="dept" ? deptCount(c.slug) : catCount(c.slug);
@@ -181,33 +191,68 @@ function HeroSlider(root, slides){
         <span class="slide-brand">${esc(S.name)} · ${esc(S.city)}</span>
         <${H} data-words>${esc(p.name)}</${H}>
         <div class="spec-chips">${[p.code,...(s.chips||[])].map(x=>`<span>${esc(x)}</span>`).join("")}</div>
-        <div class="slide-price">${typeof p.price==="number"?`<b>${inr(p.price)}</b>`:`<b>Price on enquiry</b><small>Ask for today's price on WhatsApp</small>`}</div>
+        <div class="slide-price${typeof p.price==="number"?"":" q"}">${typeof p.price==="number"?`<b>${inr(p.price)}</b>`:`<b>Price on enquiry</b><small>Ask for today's price on WhatsApp</small>`}</div>
         <div class="slide-acts">${button({label:"Shop now", href:pUrl(p), ic:"arrow"})}${button({label:"Add to bag", variant:"outline", tag:"button", iconLeft:"bagPlus", attrs:`data-bag="${esc(p.code)}"`})}</div></div>
       <div class="slide-visual">
         <button type="button" class="qv" data-qv="${esc(p.code)}">${icon("eye")}Quick view</button>
+        <button type="button" class="loupe" data-loupe aria-pressed="false">${icon("search")}<span>Zoom fabric</span></button>
         <div class="fan">${[1,2].map(k=>{ const q = items[(i+k)%items.length].p; return `<span class="card c${k}" aria-hidden="true"><span class="ph"><img src="${esc(imgSrc(q.img))}" alt="" loading="lazy"></span></span>`; }).join("")}
           <a class="card c0" href="${pUrl(p)}" tabindex="-1" aria-hidden="true"><span class="ph"><img src="${esc(imgSrc(p.img))}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async"></span></a></div>
         <div class="seal-ring" aria-hidden="true"><svg viewBox="0 0 112 112"><defs><path id="sealPath${i}" d="M56 56m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0"/></defs><text><textPath href="#sealPath${i}">STYLE · QUALITY · VALUE · ENIYAN TEX MART ·</textPath></text></svg><b>E</b></div></div></div>`; }).join("")}</div>
     <div class="rail" role="tablist" aria-label="Choose a featured product">${items.map((s,i)=>`<button type="button" role="tab" aria-selected="${!i}" class="${i?"":"is-active"}" data-go="${i}"><img src="${esc(imgSrc(s.p.img))}" alt="" loading="lazy"><span>${esc(s.p.name)}<small>${esc(s.eyebrow||"")}</small></span><i class="bar"></i></button>`).join("")}</div>`;
   $$(".slide [data-words]", root).forEach(M.split);
-  const slideEls = $$(".slide", root), tabs = $$(".rail button", root);
-  let cur = 0;
-  const go = i => { i = (i + items.length) % items.length; if(i===cur) return;
-    slideEls[cur].classList.remove("is-active"); slideEls[cur].setAttribute("aria-hidden","true"); tabs[cur].classList.remove("is-active"); tabs[cur].setAttribute("aria-selected","false");
-    cur = i; slideEls[cur].classList.add("is-active"); slideEls[cur].removeAttribute("aria-hidden"); tabs[cur].classList.add("is-active"); tabs[cur].setAttribute("aria-selected","true");
-    const rail = tabs[cur].parentElement; if(rail.scrollWidth > rail.clientWidth) rail.scrollTo({left: tabs[cur].offsetLeft - 10, behavior: M.reduced?"auto":"smooth"});
-    loop.restart(); };
-  const loop = M.loop(()=>go(cur+1), M.timing.slider);
+  const slideEls = $$(".slide", root), tabs = $$(".rail button", root), area = $(".slides", root);
+  const small = matchMedia("(max-width:820px)"), hover = matchMedia("(hover:hover)");
+  let cur = 0, settling = null, zoomed = null;
+  const at = i => (i + items.length) % items.length;
+
+  /* state: tabs update first, slides swap once the new one covers the old */
+  const mark = i => { tabs[cur].classList.remove("is-active"); tabs[cur].setAttribute("aria-selected","false"); tabs[i].classList.add("is-active"); tabs[i].setAttribute("aria-selected","true");
+    const rail = tabs[i].parentElement; if(rail.scrollWidth > rail.clientWidth) rail.scrollTo({left: tabs[i].offsetLeft - 10, behavior: M.reduced?"auto":"smooth"}); };
+  const swapTo = i => slideEls.forEach((el,k)=>{ el.classList.toggle("is-active", k===i); if(k===i) el.removeAttribute("aria-hidden"); else el.setAttribute("aria-hidden","true"); });
+
+  /* drape: on phones the next saree is drawn across the current one, following the finger */
+  const cut = (dir,p) => dir>0 ? `inset(0 0 0 ${(1-p)*100}%)` : `inset(0 ${(1-p)*100}% 0 0)`;
+  const peek = (i,dir,p) => { slideEls[i].classList.add("is-peek"); slideEls[i].style.clipPath = cut(dir,p); };
+  const unpeek = i => { slideEls[i].classList.remove("is-peek"); slideEls[i].style.clipPath = ""; };
+  const settle = (i,dir,p,keep) => { const el = slideEls[i];
+    if(keep){ mark(i); cur = i; loop.restart(); }
+    const a = el.animate([{clipPath:cut(dir,p)},{clipPath:cut(dir,keep?1:0)}], {duration: M.timing[keep?"slow":"fast"], easing:"cubic-bezier(.22,.61,.36,1)", fill:"forwards"});
+    const end = () => { if(settling!==end) return; settling = null; if(keep) swapTo(i); unpeek(i); a.cancel(); };
+    settling = end; a.onfinish = end; };
+
+  const unzoom = () => { if(!zoomed) return; zoomed.classList.remove("is-zoom"); const b = $(".loupe", zoomed); b.setAttribute("aria-pressed","false"); $("span",b).textContent = "Zoom fabric"; zoomed = null; resume(); };
+  const go = (i, dir) => { dir = dir || (i>cur ? 1 : -1); i = at(i); if(settling) settling(); if(i===cur) return; unzoom();
+    if(small.matches && !M.reduced){ peek(i,dir,0); settle(i,dir,0,true); return; }
+    mark(i); cur = i; swapTo(i); loop.restart(); };
+  const loop = M.loop(()=>go(cur+1, 1), M.timing.slider);
   if(!M.reduced) loop.start(); else root.classList.add("is-paused");
-  root.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b) go(+b.dataset.go); });
-  const pause = () => { root.classList.add("is-paused"); loop.pause(); }, resume = () => { if(M.reduced) return; root.classList.remove("is-paused"); loop.resume(); };
-  root.addEventListener("mouseenter", pause); root.addEventListener("mouseleave", resume);
-  root.addEventListener("focusin", pause); root.addEventListener("focusout", e => { if(!root.contains(e.relatedTarget)) resume(); });
-  root.addEventListener("keydown", e => { if(e.key==="ArrowRight") go(cur+1); if(e.key==="ArrowLeft") go(cur-1); });
-  /* swipe */
-  let x0 = null; const area = $(".slides", root);
-  area.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive:true});
-  area.addEventListener("touchend", e => { if(x0==null) return; const dx = e.changedTouches[0].clientX - x0; if(Math.abs(dx) > 45) go(cur + (dx<0?1:-1)); x0 = null; }, {passive:true});
+  const pause = () => { root.classList.add("is-paused"); loop.pause(); }, resume = () => { if(M.reduced || zoomed) return; root.classList.remove("is-paused"); loop.resume(); };
+
+  root.addEventListener("click", e => {
+    const b = e.target.closest("[data-go]"); if(b){ go(+b.dataset.go); return; }
+    const z = e.target.closest("[data-loupe]");
+    if(z){ if(zoomed){ unzoom(); return; } if(settling) settling(); zoomed = z.closest(".slide-visual"); zoomed.classList.add("is-zoom"); z.setAttribute("aria-pressed","true"); $("span",z).textContent = "Done"; pause(); return; }
+    if(zoomed && e.target.closest(".fan")) e.preventDefault();
+  });
+  root.addEventListener("mouseenter", () => { if(hover.matches) pause(); }); root.addEventListener("mouseleave", () => { if(hover.matches) resume(); });
+  root.addEventListener("focusin", e => { if(e.target.matches(":focus-visible")) pause(); }); root.addEventListener("focusout", e => { if(!root.contains(e.relatedTarget)) resume(); });
+  root.addEventListener("keydown", e => { if(e.key==="ArrowRight") go(cur+1, 1); if(e.key==="ArrowLeft") go(cur-1, -1); if(e.key==="Escape") unzoom(); });
+
+  /* touch: swipe between sarees, or slide over the fabric while zoomed */
+  let d = null;
+  const pan = e => { const r = zoomed.getBoundingClientRect(), pc = (v,s,l) => Math.max(0, Math.min(100, (v-s)/l*100)) + "%"; zoomed.style.setProperty("--ox", pc(e.clientX,r.left,r.width)); zoomed.style.setProperty("--oy", pc(e.clientY,r.top,r.height)); };
+  area.addEventListener("pointerdown", e => { if(zoomed){ if(!e.target.closest(".loupe")) pan(e); return; } if(e.pointerType==="mouse" || !e.isPrimary) return; if(settling) settling(); d = {x:e.clientX, t:e.timeStamp, to:null, dir:0, p:0}; });
+  area.addEventListener("pointermove", e => {
+    if(zoomed){ if(e.target.closest(".fan")) pan(e); return; }
+    if(!d || !e.isPrimary) return; const dx = e.clientX - d.x; if(d.to===null && Math.abs(dx) < 8) return;
+    const dir = dx<0 ? 1 : -1; if(d.to===null) pause();
+    if(dir!==d.dir){ if(d.to!==null) unpeek(d.to); d.dir = dir; d.to = at(cur+dir); }
+    d.p = Math.min(1, Math.abs(dx)/area.clientWidth); if(small.matches && !M.reduced) peek(d.to, dir, d.p); });
+  const drop = keepable => e => { if(!d || !e.isPrimary) return; const g = d; d = null; if(g.to===null) return;
+    const px = g.p*area.clientWidth, keep = keepable && (g.p>.28 || (px>30 && px/(e.timeStamp-g.t)>.35)); resume();
+    if(small.matches && !M.reduced) settle(g.to, g.dir, g.p, keep); else if(keep) go(cur+g.dir, g.dir); };
+  area.addEventListener("pointerup", drop(true)); area.addEventListener("pointercancel", drop(false));
   return { go };
 }
 
@@ -487,6 +532,6 @@ function init(page){
   $$("[data-countdown]").forEach(Countdown);
 }
 
-window.UI = { rangeBand, memberCard, reels, playReel, fitRows, icon, WA, esc, button, sectionHead, emptyState, emptyCatalogue, productCard, productGrid, catTile, deptTile, promoTile, promoBanner,
+window.UI = { rangeBand, memberCard, reels, playReel, fitRows, swipeRow, icon, WA, esc, button, sectionHead, emptyState, emptyCatalogue, productCard, productGrid, catTile, deptTile, promoTile, promoBanner,
   Countdown, HeroSlider, Drawer, Modal, quickView, lightbox, toast, header, footer, floatingActions, bindEnquiry, refreshCounts, wire, init, Bag, Wish, Catalog, waLink, GREETING };
 })();

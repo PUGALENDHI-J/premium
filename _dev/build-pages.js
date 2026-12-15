@@ -58,7 +58,7 @@ page("index.html","home",`${NAME} | Sarees, Men's & Traditional Wear in Rasipura
 `<div class="hero"><div class="wrap">
   <div class="hero-layout"><div class="slider" id="heroSlider" aria-roledescription="carousel" aria-label="Featured sarees" tabindex="0"></div><div class="hero-side" id="heroSide" data-stagger="left"></div></div>
 </div></div>
-<div class="wrap"><div class="trust overlap" data-stagger>
+<div class="wrap home-trust"><div class="trust overlap" data-stagger>
   <div><span class="ti">${I("shield")}</span><span><b>Quality assured</b><small>Hand-picked weaves and fabrics</small></span></div>
   <div><span class="ti">${I("store")}</span><span><b>365 days deals</b><small>Everything on discount</small></span></div>
   <div><span class="ti">${I("chat")}</span><span><b>Order on WhatsApp</b><small>+91 95970 23901</small></span></div>
@@ -71,7 +71,7 @@ page("index.html","home",`${NAME} | Sarees, Men's & Traditional Wear in Rasipura
 
 <div class="marquee" aria-label="Our collections"><div class="marquee-track" id="marquee"></div></div>
 
-<section class="tight" aria-label="At a glance"><div class="wrap"><div class="stats" id="stats" data-stagger></div></div></section>
+<section class="tight m-hide" aria-label="At a glance"><div class="wrap"><div class="stats" id="stats" data-stagger></div></div></section>
 
 <section class="flush-top" id="popular"><div class="wrap">
   <div class="sec-head" data-reveal="up"><div><div class="eyebrow">Best sellers</div><h2 data-words>Popular <em>right now</em></h2></div><div class="sec-tools"><div class="chips scroll" id="popTabs" aria-label="Filter popular products"></div></div></div>
@@ -102,7 +102,7 @@ page("index.html","home",`${NAME} | Sarees, Men's & Traditional Wear in Rasipura
   <div class="sec-center" data-reveal="up"><div class="eyebrow">How it works</div><h2 class="sec-title" data-words>Enquire in <em>four easy steps</em></h2><p>No long checkout forms. Your enquiry goes straight to a real person on WhatsApp.</p></div>
   ${steps}</div></section>
 
-<section><div class="wrap">
+<section class="m-hide"><div class="wrap">
   <div class="sec-center" data-reveal="up"><div class="eyebrow">Why Eniyan Tex Mart</div><h2 class="sec-title" data-words>Shopping that feels <em>personal</em></h2></div>
   <div class="features" data-stagger>
     <div class="feature"><span class="fi">${I("shield")}</span><h3>Quality you can feel</h3><p>Every piece is checked for weave, finish and colour before it reaches the shelf.</p></div>
@@ -297,6 +297,7 @@ ${SITE&&SITE.startsWith("https")?`<meta property="og:image:secure_url" content="
 <link rel="stylesheet" href="assets/css/components.css?v=${V}">
 <link rel="stylesheet" href="assets/css/pages.css?v=${V}">
 <link rel="stylesheet" href="assets/css/premium.css?v=${V}">
+<link rel="stylesheet" href="assets/css/mobile.css?v=${V}">
 <script>document.documentElement.className+=" js"</script>
 ${ld.map(x=>`<script type="application/ld+json">${JSON.stringify(x)}</script>`).join("\n")}
 </head>

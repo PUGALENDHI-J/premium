@@ -28,6 +28,7 @@ function swap(el, html){
 const pages = {};
 pages.home = () => {
   UI.HeroSlider($("#heroSlider"), S.heroSlides || []);
+  M.onScroll(y => document.body.classList.toggle("past-hero", y > 320));
   $("#heroSide").innerHTML =
     UI.promoTile({eyebrow:"Customer card", title:"365 Days <em>Deals</em>", text:"Everything on discount — plus member benefits.", link:"#member", linkLabel:"Member benefits", img:"saree-25.jpg", variant:""}) +
     UI.promoTile({eyebrow:"Visit us", title:"48C TVS Street, <em>Rasipuram</em>", text:"Textile · Readymade · Cosmetic · Home Appliances", link:"contact.html", linkLabel:"Get directions", img:"storefront-day.jpg", variant:""});
@@ -54,10 +55,11 @@ pages.home = () => {
   const popTabs = $("#popTabs"), popGrid = $("#popGrid");
   popTabs.innerHTML = tabs.map(([k,l],i)=>`<button type="button" class="chip${i?"":" on"}" data-tab="${k}" aria-pressed="${!i}">${l}</button>`).join("");
   const popList = k => (k==="all" ? C.PRODUCTS.filter(p=>p.featured).concat(C.PRODUCTS.filter(p=>!p.featured&&!p.isNew)) : C.PRODUCTS.filter(p=>p.cat===k)).slice(0,10);
-  popGrid.innerHTML = UI.productGrid(popList("all"), "this collection");
+  const more = k => `<a class="more-card" href="products.html${k==="all"?"":"?cat="+k}">${icon("arrow")}View all</a>`;
+  popGrid.innerHTML = UI.productGrid(popList("all"), "this collection") + more("all");
   popTabs.onclick = e => { const b = e.target.closest("[data-tab]"); if(!b || b.classList.contains("on")) return;
     $$(".chip",popTabs).forEach(x=>{ x.classList.toggle("on",x===b); x.setAttribute("aria-pressed",x===b); });
-    swap(popGrid, UI.productGrid(popList(b.dataset.tab), "this collection")); };
+    swap(popGrid, UI.productGrid(popList(b.dataset.tab), "this collection") + more(b.dataset.tab)); };
 
   $("#occasions").innerHTML = D.OCCASIONS.map(o=>{ const n = C.PRODUCTS.filter(p=>p.occ.includes(o.slug)).length;
     return `<a class="occ" href="products.html?occ=${o.slug}"><span class="lbl">${n} designs</span><b>${esc(o.name)}</b><small>${esc(o.sub)}</small><span class="link">Shop now ${icon("arrow")}</span><img src="${esc(C.imgSrc(o.img))}" alt="" loading="lazy"></a>`; }).join("");
@@ -68,7 +70,8 @@ pages.home = () => {
   const fresh = C.PRODUCTS.filter(p=>p.isNew).slice(0,5);
   if(fresh.length) $("#newGrid").innerHTML = fresh.map(UI.productCard).join(""); else $("#newSec").hidden = true;
 
-  ["#popGrid","#newGrid"].forEach(sel=>UI.fitRows($(sel)));
+  ["#popGrid","#newGrid"].forEach(sel=>{ UI.fitRows($(sel)); UI.swipeRow($(sel), true); });
+  [$("#cats"), $("#occasions"), $("#reels .reels"), $("#galTiles")].forEach(el=>UI.swipeRow(el));
   const g = D.GALLERY.slice(0,9);
   $("#galTiles").innerHTML = g.map((x,i)=>`<figure data-i="${i}"><img src="${esc(C.imgSrc(x.img))}" alt="${esc(x.title)}" loading="lazy"><figcaption>${esc(x.title)}</figcaption></figure>`).join("");
   $("#galTiles").onclick = e => { const f = e.target.closest("figure"); if(f) UI.lightbox(g.map(x=>({src:C.imgSrc(x.img), title:x.title})), +f.dataset.i); };
