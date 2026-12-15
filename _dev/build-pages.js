@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, "..");
 /* ==== YOUR WEBSITE ADDRESS ====
    Put the live domain here (or pass SITE_URL=...). Share previews on WhatsApp / Facebook need it,
    because they only load preview images from full https:// addresses. */
-const DOMAIN = "";
+const DOMAIN = "https://premium-wine.vercel.app";
 const SITE = (process.env.SITE_URL || DOMAIN || "").replace(/\/$/, "");
 const vm = require("vm");
 const NAME = "Eniyan Tex Mart";
