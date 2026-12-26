@@ -1,0 +1,61 @@
+/* Finishing layer: footer, quick-action dock, services jump bar, small details */
+
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+::selection{background:#8cc63f;color:#101b4a}
+:focus-visible{outline:2.5px solid #f57c20;outline-offset:3px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Services jump bar: sticks only while the service rows are on screen,
+   and slides up to the top edge when the header hides */
+.jump{transition:top .3s ease}
+body:has(.top.away) .jump{top:0}
+
+/* Footer */
+.foot-lead{gap:30px}
+.foot-title{font-size:clamp(2.2rem,1.5rem + 2.6vw,4.4rem);line-height:1.02;max-width:12em}
+.foot-cta{display:flex;flex-wrap:wrap;gap:12px}
+.foot-cta .btn{--h:56px;border-radius:14px;padding:.7em 1.5em;font-size:1.02rem;gap:.55em}
+.foot-cta .btn::before,.foot-cta .btn.line::after{clip-path:none;border-radius:inherit}
+.foot-cta .btn:not(.line){box-shadow:0 10px 22px -16px rgb(3 28 36/.6)}
+.foot-cta .btn .arr{width:.5em;height:.5em;border:solid currentColor;border-width:2px 2px 0 0;border-radius:1px;background:none;transform:rotate(45deg);margin:0 0 0 .1em}
+.foot-cta .wa{color:#fff}
+.foot-cta .wa::after{display:none}
+.foot-cta .wa::before{background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.55)}
+.foot-cta .wa:hover{color:#fff}
+.foot-cta .wa:hover::before{background:#128c4b;box-shadow:inset 0 0 0 1.5px #128c4b}
+.wa-ico{width:1.25em;height:1.25em;fill:currentColor;flex:none}
+
+.foot-h{display:block;margin-bottom:8px;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.72}
+.foot nav,.foot address{gap:2px;font-style:normal}
+.foot nav a,.foot address a{padding:5px 0;font-size:1.04rem;width:fit-content;text-underline-offset:4px}
+.foot nav a[aria-current]{font-weight:700}
+.legal{font-size:.92rem}
+
+@media(max-width:900px){
+ .foot-grid{grid-template-columns:1fr 1fr;gap:34px 20px}
+ .foot-lead{grid-column:1/-1;padding-bottom:34px;border-bottom:1px solid var(--l)}
+}
+@media(max-width:560px){
+ .foot{padding-top:64px}
+ .foot-title{font-size:2.35rem;max-width:none}
+ .foot-cta{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:10px}
+ .foot-cta .btn{padding-inline:.6em;font-size:1rem}
+ .legal{flex-direction:column;gap:4px;font-size:.86rem;padding-block:18px 22px}
+}
+
+/* Quick-action dock (phones and tablets) */
+@media(max-width:900px){
+ body{padding-bottom:0}
+ .dock{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;gap:4px;grid-template-columns:1fr 1fr 1.6fr;border-radius:20px;
+  background:rgb(255 255 255/.9);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:0 20px 40px -20px rgb(16 27 74/.6),0 0 0 1px rgb(16 27 74/.08);transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+ .dock a{min-height:54px;align-content:center;gap:3px;border-radius:15px;font-size:.74rem;font-weight:600;letter-spacing:.01em;color:var(--text);transition:background-color .2s,transform .15s}
+ .dock a:not(.go):hover,.dock a:not(.go):focus-visible{background:var(--t1)}
+ .dock svg{width:21px;height:21px;stroke-width:1.7}
+ .dock .go{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-size:.98rem;font-weight:700;color:#fff;
+  background:linear-gradient(180deg,#1aa55c,#0e8045);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 10px 20px -12px #0d7a43}
+ .dock .go svg{fill:currentColor;stroke:none;width:22px;height:22px}
+ .dock.off{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
+}
+@media(max-width:360px){.dock .go{font-size:.88rem;gap:6px}}
+@media(min-width:901px){.legal{padding-right:max(var(--gut),96px)}}

@@ -50,6 +50,13 @@
     list.addEventListener('scroll', mark, { passive: true }); mark();
   });
 
+  // Tuck the phone dock away once the footer (which has the same actions) comes into view
+  const dock = document.querySelector('.dock'), foot = document.querySelector('.foot');
+  if (dock && foot && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => dock.classList.toggle('off', e.isIntersecting),
+      { rootMargin: '0px 0px -140px 0px' }).observe(foot);
+  }
+
   const bar = document.querySelector('.progress');
   const grow = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
