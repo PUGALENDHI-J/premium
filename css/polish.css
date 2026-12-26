@@ -59,3 +59,4 @@ body:has(.top.away) .jump{top:0}
 }
 @media(max-width:360px){.dock .go{font-size:.88rem;gap:6px}}
 @media(min-width:901px){.legal{padding-right:max(var(--gut),96px)}}
+.credit{opacity:.75}.credit a{color:inherit;font-weight:600;text-underline-offset:3px}.credit a:hover{opacity:1;text-decoration-thickness:2px}
